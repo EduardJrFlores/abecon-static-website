@@ -1,0 +1,233 @@
+/* ==========================================================================
+   ABECON 2027 — Design System Tokens (Reusable across all convention pages)
+   30th PSABE-PPG Mindanao Wide Convention · University of Southern Mindanao
+   ========================================================================== */
+
+:root {
+  /* --- Primitives: Warm Mindanao Neutrals --- */
+  --abe-neutral-paper: #FAF8F3;
+  --abe-neutral-cream: #F2EDE1;
+  --abe-neutral-sand: #E6DFCE;
+  --abe-neutral-white: #FFFFFF;
+  --abe-neutral-stone: #52504A;
+  --abe-neutral-slate: #6E6B63;
+  --abe-neutral-charcoal: #171A17;
+  --abe-neutral-obsidian: #0E1A12;
+
+  /* --- Primitives: 4 Official ABECON Brand Pillars --- */
+  --abe-green-50: #EDF8EF;
+  --abe-green-100: #D4F0DA;
+  --abe-green-500: #228B3B;
+  --abe-green-600: #166B2B;
+  --abe-green-700: #0F4F20;
+  --abe-green-900: #0A2E16;
+
+  --abe-gold-50: #FEF8E7;
+  --abe-gold-100: #FCECC0;
+  --abe-gold-400: #F5B724;
+  --abe-gold-500: #D9930B;
+  --abe-gold-700: #8B5900;
+
+  --abe-crimson-50: #FDF0EE;
+  --abe-crimson-100: #FADBD6;
+  --abe-crimson-500: #B8251C;
+  --abe-crimson-700: #7E1410;
+  --abe-crimson-900: #420A0C;
+
+  --abe-blue-50: #EDF5FC;
+  --abe-blue-100: #D4E8FA;
+  --abe-blue-500: #1A73C4;
+  --abe-blue-700: #0F4D8C;
+
+  /* --- Semantic Surfaces & Text (WCAG 2.2 AA >= 4.5:1 verified) --- */
+  --color-bg-canvas: var(--abe-neutral-paper);
+  --color-bg-surface: var(--abe-neutral-white);
+  --color-bg-subtle: var(--abe-neutral-cream);
+  --color-bg-dark-forest: var(--abe-green-900);
+  --color-bg-dark-burgundy: var(--abe-crimson-900);
+
+  --color-text-primary: var(--abe-neutral-charcoal);
+  --color-text-secondary: var(--abe-neutral-stone);
+  --color-text-muted: var(--abe-neutral-slate);
+  --color-text-inverse: var(--abe-neutral-white);
+  --color-text-inverse-muted: var(--abe-neutral-sand);
+
+  --color-brand-primary: var(--abe-green-600);
+  --color-brand-primary-hover: var(--abe-green-700);
+  --color-brand-primary-tint: var(--abe-green-50);
+  --color-brand-gold: var(--abe-gold-400);
+  --color-brand-gold-hover: #E5A614;
+  --color-brand-gold-tint: var(--abe-gold-50);
+  --color-brand-gold-text: var(--abe-gold-700);
+  --color-brand-crimson: var(--abe-crimson-700);
+  --color-brand-crimson-bright: var(--abe-crimson-500);
+  --color-brand-crimson-tint: var(--abe-crimson-50);
+  --color-brand-blue: var(--abe-blue-700);
+  --color-brand-blue-bright: var(--abe-blue-500);
+  --color-brand-blue-tint: var(--abe-blue-50);
+
+  --color-border-default: var(--abe-neutral-sand);
+  --color-border-subtle: var(--abe-neutral-cream);
+  --color-border-brand: var(--abe-green-600);
+
+  /* --- Typography Stack --- */
+  --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* --- 8pt Spacing Rhythm --- */
+  --space-xs: 0.25rem;   /* 4px */
+  --space-sm: 0.5rem;    /* 8px */
+  --space-md: 0.75rem;   /* 12px */
+  --space-base: 1rem;    /* 16px */
+  --space-lg: 1.5rem;    /* 24px */
+  --space-xl: 2rem;      /* 32px */
+  --space-2xl: 3rem;     /* 48px */
+  --space-3xl: 4rem;     /* 64px */
+  --space-4xl: 6rem;     /* 96px */
+
+  /* --- Corner Radii --- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* --- Warm Editorial Elevations --- */
+  --shadow-card-soft: 0 8px 24px rgba(14, 26, 18, 0.06), 0 1px 3px rgba(14, 26, 18, 0.04);
+  --shadow-card-hover: 0 20px 44px -4px rgba(14, 26, 18, 0.13), 0 4px 12px rgba(14, 26, 18, 0.06);
+  --shadow-sticky-nav: 0 8px 30px rgba(14, 26, 18, 0.08);
+  --shadow-floating-art: 0 22px 42px -6px rgba(14, 26, 18, 0.18);
+
+  /* --- Layout & Motion Timing --- */
+  --container-max: 1280px;
+  --gutter-desktop: clamp(1.25rem, 5.5vw, 5rem);
+  --nav-height-hero: 84px;
+  --nav-height-sticky: 72px;
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-med: 280ms;
+  --dur-slow: 520ms;
+}
+
+/* --- Modern Reset & Base Accessibility --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--color-bg-canvas);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-canvas);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Visible WCAG 2.2 AA/AAA Keyboard Focus Indicator */
+:focus-visible {
+  outline: 2.5px solid var(--color-brand-primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.on-dark :focus-visible {
+  outline-color: var(--color-brand-gold);
+}
+
+/* Skip to main content link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 2000;
+  padding: 12px 20px;
+  background: var(--color-bg-dark-forest);
+  color: var(--color-text-inverse);
+  font-weight: 600;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card-hover);
+  transition: top var(--dur-fast) var(--ease-editorial);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--gutter-desktop) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter-desktop);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Respect prefers-reduced-motion globally (overridable via the accessible Motion toggle) */
+:root[data-motion="reduced"] {
+  scroll-behavior: auto;
+}
+
+:root[data-motion="reduced"] *,
+:root[data-motion="reduced"] *::before,
+:root[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion="full"]) {
+    scroll-behavior: auto;
+  }
+
+  :root:not([data-motion="full"]) *,
+  :root:not([data-motion="full"]) *::before,
+  :root:not([data-motion="full"]) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
