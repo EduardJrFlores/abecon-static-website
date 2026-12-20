@@ -790,6 +790,22 @@
     </div>
   </div>
 
+  <!-- Branded Motion Prompt (shown once per device only if OS reduced motion is active) -->
+  <div class="motion-prompt on-dark" id="motion-prompt" role="region" aria-label="Animation preference" hidden>
+    <div class="motion-prompt__copy">
+      <span class="motion-prompt__dot" aria-hidden="true"></span>
+      <span><strong>Reduced motion is active</strong> on your device. Turn on ABECON 2027 animations?</span>
+    </div>
+    <div class="motion-prompt__actions">
+      <button class="motion-prompt__btn motion-prompt__btn--enable" id="motion-prompt-enable" type="button">
+        Turn On Animations
+      </button>
+      <button class="motion-prompt__btn motion-prompt__btn--keep" id="motion-prompt-keep" type="button">
+        Keep Reduced
+      </button>
+    </div>
+  </div>
+
   <!-- Subtle Preview Notice Pill -->
   <div class="preview-toast" id="preview-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 

@@ -447,6 +447,109 @@
 }
 
 /* ==========================================================================
+   BRANDED MOTION PREFERENCE PROMPT (SHOWN ONCE IF OS REDUCED MOTION IS ON)
+   ========================================================================== */
+.motion-prompt {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 1650;
+  transform: translateX(-50%);
+  width: min(640px, calc(100vw - 28px));
+  padding: 14px 18px;
+  border-radius: var(--radius-lg);
+  background: rgba(10, 46, 22, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(245, 183, 36, 0.42);
+  box-shadow: 0 20px 44px rgba(10, 46, 22, 0.36);
+  color: var(--color-text-inverse);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.motion-prompt[hidden] {
+  display: none;
+}
+
+.motion-prompt__copy {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--color-text-inverse-muted);
+}
+
+.motion-prompt__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--color-brand-gold);
+  flex-shrink: 0;
+}
+
+.motion-prompt__copy strong {
+  color: var(--color-text-inverse);
+  font-weight: 600;
+}
+
+.motion-prompt__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.motion-prompt__btn {
+  min-height: 36px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.motion-prompt__btn--enable {
+  background: var(--color-brand-gold);
+  color: var(--color-text-primary);
+}
+
+.motion-prompt__btn--enable:hover {
+  background: var(--color-brand-gold-hover);
+}
+
+.motion-prompt__btn--keep {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--color-text-inverse);
+}
+
+.motion-prompt__btn--keep:hover {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+@media (max-width: 640px) {
+  .motion-prompt {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .motion-prompt__actions {
+    width: 100%;
+  }
+
+  .motion-prompt__btn {
+    flex: 1;
+  }
+}
+
+/* ==========================================================================
    SUBTLE ROUTE PREVIEW PILL NOTICE
    ========================================================================== */
 .preview-toast {

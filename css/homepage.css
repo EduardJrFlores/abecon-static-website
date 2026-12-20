@@ -86,9 +86,9 @@
 }
 
 .hero__wordmark {
-  width: clamp(250px, min(32vw, 44vh), 430px);
+  width: clamp(280px, min(38vw, 58vh), 540px);
   height: auto;
-  margin-bottom: clamp(12px, 1.8vh, 22px);
+  margin-bottom: clamp(16px, 2.6vh, 30px);
   filter: drop-shadow(0 8px 22px rgba(23, 26, 23, 0.06));
 }
 

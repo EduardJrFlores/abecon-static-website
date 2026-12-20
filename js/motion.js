@@ -5,12 +5,62 @@
 (function () {
   'use strict';
 
+  const STORAGE_KEY = 'abecon-motion-pref';
   const root = document.documentElement;
   const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-  let isReduced = reduceMotionQuery.matches;
+  function readSavedPref() {
+    try {
+      return window.localStorage.getItem(STORAGE_KEY);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function savePref(value) {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, value);
+    } catch (_) {
+      // Ignore storage failures in restricted contexts
+    }
+  }
+
+  const savedPref = readSavedPref();
+  let isReduced =
+    savedPref === 'full'
+      ? false
+      : savedPref === 'reduced'
+        ? true
+        : reduceMotionQuery.matches;
+
   root.setAttribute('data-motion', isReduced ? 'reduced' : 'full');
+
+  let effectsBooted = false;
+
+  // Show branded prompt once per device ONLY when OS reduced-motion is enabled and user hasn't chosen yet
+  const motionPrompt = document.getElementById('motion-prompt');
+  const btnEnableMotion = document.getElementById('motion-prompt-enable');
+  const btnKeepReduced = document.getElementById('motion-prompt-keep');
+
+  if (motionPrompt && savedPref === null && reduceMotionQuery.matches) {
+    motionPrompt.hidden = false;
+
+    btnEnableMotion?.addEventListener('click', () => {
+      savePref('full');
+      isReduced = false;
+      root.setAttribute('data-motion', 'full');
+      motionPrompt.hidden = true;
+      bootMotionEffects();
+    });
+
+    btnKeepReduced?.addEventListener('click', () => {
+      savePref('reduced');
+      isReduced = true;
+      root.setAttribute('data-motion', 'reduced');
+      motionPrompt.hidden = true;
+    });
+  }
 
   /* -----------------------------------------------------------------------
      1. SMOOTH DESKTOP WHEEL MOMENTUM + EASED ANCHOR / HOME SCROLLING
@@ -112,12 +162,16 @@
   });
 
   /* -----------------------------------------------------------------------
-     2. LERPED 60FPS 5-LAYER HERO PARALLAX + ABOUT BOTANICAL DRIFT
+     2–4. PARALLAX, 3D CARD TILT & SCROLL REVEALS (BOOTABLE ON FIRST CHOICE)
      ----------------------------------------------------------------------- */
-  const heroEl = document.getElementById('hero');
-  const aboutEl = document.getElementById('about');
+  function bootMotionEffects() {
+    if (effectsBooted || isReduced) return;
+    effectsBooted = true;
 
-  if (heroEl && !isReduced) {
+    const heroEl = document.getElementById('hero');
+    const aboutEl = document.getElementById('about');
+
+    if (heroEl) {
     const heroContent = heroEl.querySelector('.hero__content');
     const dawnGlow = heroEl.querySelector('.hero__dawn-glow');
     const droneLayer = heroEl.querySelector('.hero__drone-layer');
@@ -259,7 +313,7 @@
   /* -----------------------------------------------------------------------
      3. MINIMAL 3D HOVER TILT + SOFT GLARE (PAGEANT + 3 PLAN CARDS)
      ----------------------------------------------------------------------- */
-  if (!isReduced && finePointerQuery.matches) {
+  if (finePointerQuery.matches) {
     const MAX_TILT_X = 3.5;
     const MAX_TILT_Y = 4.2;
 
@@ -330,7 +384,7 @@
   /* -----------------------------------------------------------------------
      4. SMOOTH STAGGERED SCROLL REVEALS
      ----------------------------------------------------------------------- */
-  if (!isReduced && 'IntersectionObserver' in window) {
+  if ('IntersectionObserver' in window) {
     root.classList.add('is-reveal-armed');
 
     document.querySelectorAll('[data-reveal-group]').forEach((group) => {
@@ -361,5 +415,10 @@
     document.querySelectorAll('[data-reveal], [data-reveal-group]').forEach((el) => {
       obs.observe(el);
     });
+  }
+  } // end bootMotionEffects
+
+  if (!isReduced) {
+    bootMotionEffects();
   }
 })();
