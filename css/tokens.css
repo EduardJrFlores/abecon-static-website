@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ABECON 2027 — Design System Tokens (Reusable across all convention pages)
-   30th PSABE-PPG Mindanao Wide Convention · University of Southern Mindanao
+   ABECON 2027 — Design System Tokens
+   30th PSABE-PPG Mindanao-Wide Convention · University of Southern Mindanao
    ========================================================================== */
 
 :root {
@@ -12,34 +12,24 @@
   --abe-neutral-stone: #52504A;
   --abe-neutral-slate: #6E6B63;
   --abe-neutral-charcoal: #171A17;
-  --abe-neutral-obsidian: #0E1A12;
 
   /* --- Primitives: 4 Official ABECON Brand Pillars --- */
   --abe-green-50: #EDF8EF;
-  --abe-green-100: #D4F0DA;
-  --abe-green-500: #228B3B;
   --abe-green-600: #166B2B;
   --abe-green-700: #0F4F20;
   --abe-green-900: #0A2E16;
 
-  --abe-gold-50: #FEF8E7;
-  --abe-gold-100: #FCECC0;
   --abe-gold-400: #F5B724;
-  --abe-gold-500: #D9930B;
   --abe-gold-700: #8B5900;
 
-  --abe-crimson-50: #FDF0EE;
-  --abe-crimson-100: #FADBD6;
   --abe-crimson-500: #B8251C;
   --abe-crimson-700: #7E1410;
   --abe-crimson-900: #420A0C;
 
-  --abe-blue-50: #EDF5FC;
-  --abe-blue-100: #D4E8FA;
   --abe-blue-500: #1A73C4;
   --abe-blue-700: #0F4D8C;
 
-  /* --- Semantic Surfaces & Text (WCAG 2.2 AA >= 4.5:1 verified) --- */
+  /* --- Semantic Surfaces & Text --- */
   --color-bg-canvas: var(--abe-neutral-paper);
   --color-bg-surface: var(--abe-neutral-white);
   --color-bg-subtle: var(--abe-neutral-cream);
@@ -57,34 +47,19 @@
   --color-brand-primary-tint: var(--abe-green-50);
   --color-brand-gold: var(--abe-gold-400);
   --color-brand-gold-hover: #E5A614;
-  --color-brand-gold-tint: var(--abe-gold-50);
   --color-brand-gold-text: var(--abe-gold-700);
   --color-brand-crimson: var(--abe-crimson-700);
   --color-brand-crimson-bright: var(--abe-crimson-500);
-  --color-brand-crimson-tint: var(--abe-crimson-50);
   --color-brand-blue: var(--abe-blue-700);
   --color-brand-blue-bright: var(--abe-blue-500);
-  --color-brand-blue-tint: var(--abe-blue-50);
 
   --color-border-default: var(--abe-neutral-sand);
   --color-border-subtle: var(--abe-neutral-cream);
-  --color-border-brand: var(--abe-green-600);
 
   /* --- Typography Stack --- */
   --font-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-
-  /* --- 8pt Spacing Rhythm --- */
-  --space-xs: 0.25rem;   /* 4px */
-  --space-sm: 0.5rem;    /* 8px */
-  --space-md: 0.75rem;   /* 12px */
-  --space-base: 1rem;    /* 16px */
-  --space-lg: 1.5rem;    /* 24px */
-  --space-xl: 2rem;      /* 32px */
-  --space-2xl: 3rem;     /* 48px */
-  --space-3xl: 4rem;     /* 64px */
-  --space-4xl: 6rem;     /* 96px */
 
   /* --- Corner Radii --- */
   --radius-sm: 8px;
@@ -95,9 +70,8 @@
 
   /* --- Warm Editorial Elevations --- */
   --shadow-card-soft: 0 8px 24px rgba(14, 26, 18, 0.06), 0 1px 3px rgba(14, 26, 18, 0.04);
-  --shadow-card-hover: 0 20px 44px -4px rgba(14, 26, 18, 0.13), 0 4px 12px rgba(14, 26, 18, 0.06);
+  --shadow-card-hover: 0 18px 38px -6px rgba(14, 26, 18, 0.14), 0 4px 12px rgba(14, 26, 18, 0.06);
   --shadow-sticky-nav: 0 8px 30px rgba(14, 26, 18, 0.08);
-  --shadow-floating-art: 0 22px 42px -6px rgba(14, 26, 18, 0.18);
 
   /* --- Layout & Motion Timing --- */
   --container-max: 1280px;
@@ -106,10 +80,8 @@
   --nav-height-sticky: 72px;
 
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-snappy: cubic-bezier(0.2, 0.8, 0.2, 1);
   --dur-fast: 160ms;
-  --dur-med: 280ms;
-  --dur-slow: 520ms;
+  --dur-med: 260ms;
 }
 
 /* --- Modern Reset & Base Accessibility --- */
@@ -120,7 +92,6 @@
 }
 
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
   background-color: var(--color-bg-canvas);
 }
@@ -132,6 +103,7 @@ body {
   line-height: 1.6;
   color: var(--color-text-primary);
   background-color: var(--color-bg-canvas);
+  min-height: 100vh;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -156,7 +128,6 @@ a {
   text-decoration: none;
 }
 
-/* Visible WCAG 2.2 AA/AAA Keyboard Focus Indicator */
 :focus-visible {
   outline: 2.5px solid var(--color-brand-primary);
   outline-offset: 3px;
@@ -167,7 +138,6 @@ a {
   outline-color: var(--color-brand-gold);
 }
 
-/* Skip to main content link */
 .skip-link {
   position: fixed;
   top: -100px;
@@ -178,7 +148,6 @@ a {
   color: var(--color-text-inverse);
   font-weight: 600;
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-card-hover);
   transition: top var(--dur-fast) var(--ease-editorial);
 }
 
@@ -205,27 +174,49 @@ a {
   border: 0;
 }
 
-/* Respect prefers-reduced-motion globally (overridable via the accessible Motion toggle) */
-:root[data-motion="reduced"] {
-  scroll-behavior: auto;
+section[id] {
+  scroll-margin-top: 76px;
 }
 
-:root[data-motion="reduced"] *,
-:root[data-motion="reduced"] *::before,
-:root[data-motion="reduced"] *::after {
-  animation-duration: 0.01ms !important;
-  animation-iteration-count: 1 !important;
-  transition-duration: 0.01ms !important;
+/* Entrance & Scroll Reveals */
+:root[data-motion="full"] [data-hero-enter] {
+  animation: abeHeroEnter 620ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+:root[data-motion="full"] [data-hero-enter="1"] { animation-delay: 40ms; }
+:root[data-motion="full"] [data-hero-enter="2"] { animation-delay: 100ms; }
+:root[data-motion="full"] [data-hero-enter="3"] { animation-delay: 160ms; }
+:root[data-motion="full"] [data-hero-enter="4"] { animation-delay: 220ms; }
+
+@keyframes abeHeroEnter {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
+:root.is-reveal-armed[data-motion="full"] [data-reveal],
+:root.is-reveal-armed[data-motion="full"] [data-reveal-item] {
+  transition:
+    opacity 720ms var(--ease-editorial) var(--reveal-delay, 0ms),
+    transform 720ms var(--ease-editorial) var(--reveal-delay, 0ms),
+    box-shadow 280ms var(--ease-editorial),
+    border-color 240ms ease;
+}
+
+:root.is-reveal-armed[data-motion="full"] [data-tilt-card].is-tilting,
+:root.is-reveal-armed[data-motion="full"] [data-tilt-card]:hover {
+  transition: box-shadow 220ms ease, border-color 220ms ease;
+}
+
+:root.is-reveal-armed[data-motion="full"] [data-reveal]:not(.is-revealed),
+:root.is-reveal-armed[data-motion="full"] [data-reveal-item]:not(.is-revealed) {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.985);
+}
+
+/* Respect prefers-reduced-motion globally */
 @media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion="full"]) {
-    scroll-behavior: auto;
-  }
-
-  :root:not([data-motion="full"]) *,
-  :root:not([data-motion="full"]) *::before,
-  :root:not([data-motion="full"]) *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

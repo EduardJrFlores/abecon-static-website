@@ -1,120 +1,61 @@
 /**
  * ABECON 2027 — Site Configuration
- * Update the Google Drive folder URL and drop verified past-convention photos
- * into assets/gallery/ whenever ready.
+ * Official Google Drive archive URL and past-convention photo gallery entries.
  */
 window.ABECON_CONFIG = {
-  // Motion prototype preview: set to `false` in production to follow OS `prefers-reduced-motion` by default.
-  // Visitors can always switch between Full Motion and Reduced Motion with the corner toggle.
-  prototypeForceMotionPreview: true,
-
   // Convention opening date/time (Asia/Manila, UTC+8)
   eventStartIso: '2027-01-27T00:00:00+08:00',
   eventEndIso: '2027-01-31T23:59:59+08:00',
 
-  // PLACEHOLDER: Replace with the official PSABE-PPG Google Drive photo folder URL
-  googleDriveGalleryUrl: 'https://drive.google.com/drive/folders/REPLACE_WITH_OFFICIAL_ABECON_FOLDER_ID',
+  // Official PSABE-PPG Google Drive photo archive
+  googleDriveGalleryUrl: 'https://drive.google.com/drive/folders/1p-3Orku6FsRFCUG8hZ6jNbHUqle2D0Hm',
 
-  // Swap-ready past convention gallery slots.
-  // Add a photo file into assets/gallery/ and set `src` (e.g. 'assets/gallery/opening.jpg')
-  // to automatically replace the archival placeholder frame.
+  // Past convention editorial masonry photos (5 slots)
   pastConventionPhotos: [
     {
       slotId: 'slot-01',
-      src: '',
-      alt: '29th PSABE-PPG Opening Ceremony & Plenary',
-      caption: '29th PSABE-PPG Opening Ceremony & Plenary',
+      src: 'assets/gallery/awards-fellowship.jpg',
+      objectPosition: '52% 45%',
+      alt: 'ABECON 2025 Fellowship & Awards Night',
+      caption: 'ABECON 2025 Fellowship & Awards Night',
     },
     {
       slotId: 'slot-02',
-      src: '',
-      alt: 'Mindanao Delegations Parade & Roll Call',
-      caption: 'Mindanao Delegations Parade & Roll Call',
+      src: 'assets/gallery/edutour-field-visit.jpg',
+      objectPosition: '54% 35%',
+      alt: 'EduTour Engineering Facility Visit',
+      caption: 'EduTour Engineering Facility Visit',
     },
     {
       slotId: 'slot-03',
-      src: '',
-      alt: 'Agricultural Engineering Expo & Booths',
-      caption: 'Agricultural Engineering Expo & Booths',
+      src: 'assets/gallery/mr-ms-psabe-coronation.jpg',
+      objectPosition: '50% 18%',
+      alt: 'Mr. & Ms. PSABE-PPG Coronation Night',
+      caption: 'Mr. & Ms. PSABE-PPG Coronation Night',
     },
     {
       slotId: 'slot-04',
-      src: '',
-      alt: 'EduTour Field Visits & USM Research',
-      caption: 'EduTour Field Visits & USM Research',
+      src: 'assets/gallery/sayawit-stage-showcase.jpg',
+      objectPosition: '50% 42%',
+      alt: 'Sayawit Cultural & Stage Showcase',
+      caption: 'Sayawit Cultural & Stage Showcase',
     },
     {
       slotId: 'slot-05',
-      src: '',
-      alt: 'Mr. & Ms. PSABE Cultural Night',
-      caption: 'Mr. & Ms. PSABE Cultural Night',
+      src: 'assets/gallery/abe-fiesta-fire-dance.jpg',
+      objectPosition: '50% 50%',
+      alt: 'ABE Fiesta Fire Dance & Night Show',
+      caption: 'ABE Fiesta Fire Dance & Night Show',
     },
   ],
 
-  // Swap-ready featured merchandise highlight (single spotlight item on homepage)
+  // Swap-ready featured merchandise highlight (set `src` when ready)
   featuredMerch: {
     src: '',
-    name: 'ABECON 2027 Commemorative Convention Polo',
-    alt: 'Official ABECON 2027 Commemorative Convention Polo',
+    name: 'ABECON 2027 Commemorative Convention Apparel',
+    alt: 'Official ABECON 2027 Commemorative Convention Apparel',
   },
 
-  // Prototype route descriptors (used until remaining ABECON subpages are built)
-  routes: {
-    register: {
-      title: 'Delegate Registration',
-      message: 'Homepage prototype: Delegate account creation & SUC chapter pass registration page will be built next using these ABECON 2027 tokens.',
-    },
-    login: {
-      title: 'Delegate Portal Log In',
-      message: 'Homepage prototype: Returning delegates will sign in here to manage passes, EduTour bookings, and pageant votes.',
-    },
-    edutour: {
-      title: 'EduTour Packages',
-      message: 'Homepage prototype: Links to the Mindanao educational tour packages & slot availability page.',
-    },
-    pageant: {
-      title: 'Mr. & Ms. PSABE-PPG',
-      message: 'Homepage prototype: Links to the official Mr. & Ms. PSABE-PPG candidates showcase, advocacies, and pageant voting.',
-    },
-    merchandise: {
-      title: 'Official Merchandise',
-      message: 'Homepage prototype: Links to the full ABECON 2027 official merchandise catalog, sizing guide, and order instructions.',
-    },
-    leaderboard: {
-      title: 'Live SUC Leaderboard',
-      message: 'Homepage prototype: Links to live SUC chapter standings and convention event rankings.',
-    },
-    schools: {
-      title: 'Host Venue & Participating Schools',
-      message: 'Homepage prototype: Links to the University of Southern Mindanao campus map, venue guide, and participating Mindanao SUC chapters.',
-    },
-    abefiesta: {
-      title: 'ABE Fiesta',
-      message: 'Homepage prototype: Opening parade, chapter fellowship, and convention-wide cultural festivities schedule.',
-    },
-    abelympics: {
-      title: 'ABElympics',
-      message: 'Homepage prototype: Sports, athletics, and esports brackets across participating Mindanao chapters.',
-    },
-    'husay-at-talino': {
-      title: 'Husay at Talino',
-      message: 'Homepage prototype: Agricultural & biosystems engineering quiz bowls, technical exams, and design challenges.',
-    },
-    'titik-at-tinig': {
-      title: 'Titik at Tinig',
-      message: 'Homepage prototype: Literary writing, extemporaneous speaking, and oratorical competition guidelines.',
-    },
-    'hugis-at-kulay': {
-      title: 'Hugis at Kulay',
-      message: 'Homepage prototype: Visual arts, poster making, photography, and creative showcase categories.',
-    },
-    'sining-at-saya': {
-      title: 'Sining at Saya',
-      message: 'Homepage prototype: Performing arts, vocal, acoustic, and cultural dance stage competitions.',
-    },
-    tribute: {
-      title: 'Tribute & Sponsors',
-      message: 'Homepage prototype: Links to the PSABE-PPG tribute wall and official convention partners.',
-    },
-  },
+  // Notice shown on non-homepage links while viewing the static homepage preview
+  previewMessage: 'Public Homepage Preview — The full ABECON 2027 delegate portal will launch soon.',
 };

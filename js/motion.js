@@ -1,80 +1,123 @@
 /**
- * ABECON 2027 — Motion, Multi-Layer Scroll Parallax & 3D Hover Tilt Engine
- * - Silky 60fps scroll-linked hero parallax (works both online & offline in Laragon!)
- * - Supports separated hero layers (mountain / hills / tractor) as soon as added
- * - Tactile 3D Mouse Hover Tilt + spotlight glare + Z-depth inner parallax on Explore ABECON cards
- * - GSAP 3 + ScrollTrigger staggered reveals with graceful IntersectionObserver fallback
- * - Accessible Full / Reduced Motion toggle (with `prototypeForceMotionPreview` option in js/config.js)
+ * ABECON 2027 — Smooth Scrolling, 5-Layer Hero Parallax, Botanical Drift & Minimal Card Tilt
+ * Respects OS prefers-reduced-motion natively.
  */
 (function () {
   'use strict';
 
-  const config = window.ABECON_CONFIG || {};
   const root = document.documentElement;
   const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const desktopPointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const finePointerQuery = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-  const motionToggleBtn = document.getElementById('motion-toggle');
-  const motionToggleLabel = document.getElementById('motion-toggle-label');
+  let isReduced = reduceMotionQuery.matches;
+  root.setAttribute('data-motion', isReduced ? 'reduced' : 'full');
 
-  // Resolve initial motion state: saved user choice -> prototype preview flag -> OS preference
-  const savedPref = window.sessionStorage ? window.sessionStorage.getItem('abecon-motion') : null;
-  let isReduced =
-    savedPref === 'reduced'
-      ? true
-      : savedPref === 'full'
-        ? false
-        : config.prototypeForceMotionPreview
-          ? false
-          : reduceMotionQuery.matches;
+  /* -----------------------------------------------------------------------
+     1. SMOOTH DESKTOP WHEEL MOMENTUM + EASED ANCHOR / HOME SCROLLING
+     ----------------------------------------------------------------------- */
+  let currentY = window.scrollY;
+  let targetY = window.scrollY;
+  let scrollRaf = null;
+  let isProgrammatic = false;
 
-  function applyMotionState() {
-    root.setAttribute('data-motion', isReduced ? 'reduced' : 'full');
-    if (motionToggleBtn) {
-      motionToggleBtn.setAttribute('aria-pressed', String(isReduced));
-    }
-    if (motionToggleLabel) {
-      motionToggleLabel.textContent = isReduced ? 'Motion: Reduced' : 'Motion: On';
-    }
-    if (isReduced) {
-      resetAllTransforms();
-    } else {
-      window.dispatchEvent(new Event('scroll'));
-    }
+  function getMaxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
   }
 
-  function resetAllTransforms() {
-    document
-      .querySelectorAll('.hero__content, .hero__dawn-glow, .hero__drone-layer, [data-parallax-mountain], [data-parallax-hill-back], [data-parallax-tractor], [data-parallax-hill-front]')
-      .forEach((el) => {
-        el.style.transform = '';
-        el.style.opacity = '';
-      });
-    document.querySelectorAll('[data-tilt-card]').forEach((card) => {
-      card.classList.remove('is-tilting');
-      card.style.transform = '';
-      card.style.setProperty('--tilt-x', '0px');
-      card.style.setProperty('--tilt-y', '0px');
+  function isOverlayOpen() {
+    const drawer = document.getElementById('mobile-drawer');
+    const lightbox = document.getElementById('lightbox');
+    return Boolean(
+      (drawer && drawer.classList.contains('is-open')) ||
+        (lightbox && lightbox.classList.contains('is-open'))
+    );
+  }
+
+  function stepScroll() {
+    const diff = targetY - currentY;
+    if (Math.abs(diff) < 0.6) {
+      currentY = targetY;
+      isProgrammatic = true;
+      window.scrollTo(0, currentY);
+      isProgrammatic = false;
+      scrollRaf = null;
+      return;
+    }
+    currentY += diff * 0.12;
+    isProgrammatic = true;
+    window.scrollTo(0, currentY);
+    isProgrammatic = false;
+    scrollRaf = window.requestAnimationFrame(stepScroll);
+  }
+
+  function smoothScrollTo(destY) {
+    if (isReduced || !finePointerQuery.matches) {
+      window.scrollTo({ top: Math.max(0, destY), behavior: isReduced ? 'auto' : 'smooth' });
+      return;
+    }
+    currentY = window.scrollY;
+    targetY = Math.max(0, Math.min(getMaxScroll(), destY));
+    if (!scrollRaf) scrollRaf = window.requestAnimationFrame(stepScroll);
+  }
+
+  if (finePointerQuery.matches) {
+    window.addEventListener(
+      'wheel',
+      (e) => {
+        if (isReduced || isOverlayOpen() || e.ctrlKey || e.defaultPrevented) return;
+        e.preventDefault();
+        if (!scrollRaf) {
+          currentY = window.scrollY;
+          targetY = window.scrollY;
+        }
+        const mult = e.deltaMode === 1 ? 36 : e.deltaMode === 2 ? window.innerHeight : 1;
+        targetY = Math.max(0, Math.min(getMaxScroll(), targetY + e.deltaY * mult));
+        if (!scrollRaf) scrollRaf = window.requestAnimationFrame(stepScroll);
+      },
+      { passive: false }
+    );
+
+    window.addEventListener(
+      'scroll',
+      () => {
+        if (!isProgrammatic && !scrollRaf) {
+          currentY = window.scrollY;
+          targetY = window.scrollY;
+        }
+      },
+      { passive: true }
+    );
+  }
+
+  // Smooth scroll to top when clicking Home or brand lockup
+  document.querySelectorAll('[data-scroll-top]').forEach((el) => {
+    el.addEventListener('click', (e) => {
+      e.preventDefault();
+      smoothScrollTo(0);
     });
-  }
+  });
 
-  motionToggleBtn?.addEventListener('click', () => {
-    isReduced = !isReduced;
-    try {
-      window.sessionStorage.setItem('abecon-motion', isReduced ? 'reduced' : 'full');
-    } catch (_) {
-      // Ignore storage errors in private mode
-    }
-    applyMotionState();
+  // Smooth scroll for in-page section anchors (#about, etc.)
+  document.addEventListener('click', (e) => {
+    const anchor = e.target.closest && e.target.closest('a[href^="#"]');
+    if (!anchor || anchor.hasAttribute('data-route') || anchor.hasAttribute('data-scroll-top')) return;
+    const hash = anchor.getAttribute('href');
+    if (!hash || hash.length < 2) return;
+    const targetEl = document.querySelector(hash);
+    if (!targetEl) return;
+    e.preventDefault();
+    const headerOffset = 72;
+    const rectTop = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+    smoothScrollTo(rectTop);
   });
 
   /* -----------------------------------------------------------------------
-     1. CONTINUOUS 60FPS 5-LAYER HERO SCROLL + POINTER PARALLAX
+     2. LERPED 60FPS 5-LAYER HERO PARALLAX + ABOUT BOTANICAL DRIFT
      ----------------------------------------------------------------------- */
-  function initHeroScrollParallax() {
-    const heroEl = document.getElementById('hero');
-    if (!heroEl) return;
+  const heroEl = document.getElementById('hero');
+  const aboutEl = document.getElementById('about');
 
+  if (heroEl && !isReduced) {
     const heroContent = heroEl.querySelector('.hero__content');
     const dawnGlow = heroEl.querySelector('.hero__dawn-glow');
     const droneLayer = heroEl.querySelector('.hero__drone-layer');
@@ -82,127 +125,131 @@
     const hillBackLayer = heroEl.querySelector('[data-parallax-hill-back]');
     const tractorLayer = heroEl.querySelector('[data-parallax-tractor]');
     const hillFrontLayer = heroEl.querySelector('[data-parallax-hill-front]');
+    const aboutRice = document.querySelector('[data-about-rice]');
+    const aboutCacao = document.querySelector('[data-about-cacao]');
 
-    let ticking = false;
-    let targetPx = 0; // normalized pointer -0.5..0.5
+    let rafId = null;
+    let targetPx = 0;
     let targetPy = 0;
     let curPx = 0;
     let curPy = 0;
-    let pointerRaf = null;
+    let curHeroProg = 0;
+    let targetHeroProg = 0;
+    let curAboutProg = 0;
+    let targetAboutProg = 0;
 
-    function updateParallax() {
-      ticking = false;
-      if (isReduced) return;
-
+    function sampleTargets() {
       const rect = heroEl.getBoundingClientRect();
-      const heroH = Math.max(rect.height, 1);
-      const progress = Math.max(0, Math.min(1.25, -rect.top / heroH));
+      targetHeroProg = Math.max(0, Math.min(1.25, -rect.top / Math.max(rect.height, 1)));
+      if (aboutEl) {
+        const aRect = aboutEl.getBoundingClientRect();
+        const vh = Math.max(window.innerHeight, 1);
+        const centerOffset = (vh * 0.5 - (aRect.top + aRect.height * 0.5)) / vh;
+        targetAboutProg = Math.max(-1, Math.min(1, centerOffset));
+      }
+    }
+
+    function renderParallax() {
       const isDesktop = window.innerWidth >= 768;
       const amp = isDesktop ? 1 : 0.45;
       const pAmp = isDesktop ? 1 : 0;
 
-      // Layer 0: Warm golden dawn halo drifts slowly downward behind Mt. Apo
+      curHeroProg += (targetHeroProg - curHeroProg) * 0.14;
+      curAboutProg += (targetAboutProg - curAboutProg) * 0.12;
+      curPx += (targetPx - curPx) * 0.085;
+      curPy += (targetPy - curPy) * 0.085;
+
+      const p = curHeroProg;
+
       if (dawnGlow) {
-        const glowY = progress * 120 * amp + curPy * 14 * pAmp;
-        const glowScale = 1 + progress * 0.18 * amp;
-        dawnGlow.style.transform = `translate3d(calc(-50% + ${(curPx * 14 * pAmp).toFixed(1)}px), calc(-38% + ${glowY.toFixed(1)}px), 0) scale(${glowScale.toFixed(3)})`;
+        const y = p * 120 * amp + curPy * 14 * pAmp;
+        const s = 1 + p * 0.18 * amp;
+        dawnGlow.style.transform = `translate3d(calc(-50% + ${(curPx * 14 * pAmp).toFixed(1)}px), calc(-38% + ${y.toFixed(1)}px), 0) scale(${s.toFixed(3)})`;
       }
-
-      // Focal Centerpiece: Subtle dignified recession as user scrolls down
       if (heroContent) {
-        const contentY = progress * 72 * amp;
-        const contentOpacity = Math.max(0.18, 1 - progress * 0.82);
-        heroContent.style.transform = `translate3d(0, ${contentY.toFixed(1)}px, 0)`;
-        heroContent.style.opacity = contentOpacity.toFixed(3);
+        heroContent.style.transform = `translate3d(0, ${(p * 72 * amp).toFixed(1)}px, 0)`;
+        heroContent.style.opacity = Math.max(0.18, 1 - p * 0.82).toFixed(3);
       }
-
-      // Layer 1 (Far Background): Mt. Apo sinks slowly behind the ridges
       if (mountainLayer) {
-        const mtY = progress * 145 * amp + curPy * 8 * pAmp;
-        const mtX = curPx * -10 * pAmp;
-        const mtScale = 1 + progress * 0.03 * amp;
-        mountainLayer.style.transform = `translate3d(${mtX.toFixed(1)}px, ${mtY.toFixed(1)}px, 0) scale(${mtScale.toFixed(3)})`;
+        const y = p * 145 * amp + curPy * 8 * pAmp;
+        const x = curPx * -10 * pAmp;
+        mountainLayer.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(1 + p * 0.03 * amp).toFixed(3)})`;
       }
-
-      // Layer 2 (Midground Ridge): Sunlit back terraced hill glides at mid speed
       if (hillBackLayer) {
-        const hbY = progress * 64 * amp + curPy * 10 * pAmp;
-        const hbX = curPx * -16 * pAmp;
-        const hbScale = 1.03 + progress * 0.04 * amp;
-        hillBackLayer.style.transform = `translate3d(${hbX.toFixed(1)}px, ${hbY.toFixed(1)}px, 0) scale(${hbScale.toFixed(3)})`;
+        const y = p * 64 * amp + curPy * 10 * pAmp;
+        const x = curPx * -16 * pAmp;
+        hillBackLayer.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(1.03 + p * 0.04 * amp).toFixed(3)})`;
       }
-
-      // Layer 3 (Midground Subject): Tractor tracks back hill vertically & rolls gently forward along its ridge!
       if (tractorLayer) {
-        const trY = progress * 64 * amp + curPy * 10 * pAmp;
-        const trX = progress * 52 * amp + curPx * -18 * pAmp;
-        const trScale = 1.03 + progress * 0.04 * amp;
-        tractorLayer.style.transform = `translate3d(${trX.toFixed(1)}px, ${trY.toFixed(1)}px, 0) scale(${trScale.toFixed(3)})`;
+        const y = p * 64 * amp + curPy * 10 * pAmp;
+        const x = p * 52 * amp + curPx * -18 * pAmp;
+        tractorLayer.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(1.03 + p * 0.04 * amp).toFixed(3)})`;
       }
-
-      // Layer 4 (Foreground Ridge): Deep-forest front terraced hill stays anchored low, sweeping over Mt. Apo!
       if (hillFrontLayer) {
-        const hfY = progress * 4 * amp;
-        const hfX = curPx * -22 * pAmp;
-        const hfScale = 1.035 + progress * 0.045 * amp;
-        hillFrontLayer.style.transform = `translate3d(${hfX.toFixed(1)}px, ${hfY.toFixed(1)}px, 0) scale(${hfScale.toFixed(3)})`;
+        const y = p * 4 * amp;
+        const x = curPx * -22 * pAmp;
+        hillFrontLayer.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${(1.035 + p * 0.045 * amp).toFixed(3)})`;
       }
-
-      // Layer 5 (Sky Foreground): Upper-right Agri-Drone soars fastest upward & across
       if (droneLayer) {
-        const droneY = progress * -175 * amp + curPy * 28 * pAmp;
-        const droneX = progress * 68 * amp + curPx * 36 * pAmp;
-        const droneRot = progress * 9 * amp + curPx * 5 * pAmp;
-        droneLayer.style.transform = `translate3d(${droneX.toFixed(1)}px, ${droneY.toFixed(1)}px, 0) rotate(${droneRot.toFixed(2)}deg)`;
+        const y = p * -175 * amp + curPy * 28 * pAmp;
+        const x = p * 68 * amp + curPx * 36 * pAmp;
+        const rot = p * 9 * amp + curPx * 5 * pAmp;
+        droneLayer.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${rot.toFixed(2)}deg)`;
+      }
+      if (aboutRice) {
+        const ry = curAboutProg * -18 * amp;
+        const rRot = -10 + curAboutProg * -4 * amp;
+        aboutRice.style.transform = `translate3d(0, ${ry.toFixed(1)}px, 0) rotate(${rRot.toFixed(2)}deg)`;
+      }
+      if (aboutCacao) {
+        const cy = curAboutProg * 16 * amp;
+        const cRot = 12 + curAboutProg * 5 * amp;
+        aboutCacao.style.transform = `translate3d(0, ${cy.toFixed(1)}px, 0) rotate(${cRot.toFixed(2)}deg)`;
+      }
+
+      const settled =
+        Math.abs(targetHeroProg - curHeroProg) < 0.0008 &&
+        Math.abs(targetAboutProg - curAboutProg) < 0.0008 &&
+        Math.abs(targetPx - curPx) < 0.002 &&
+        Math.abs(targetPy - curPy) < 0.002;
+
+      if (!settled) {
+        rafId = window.requestAnimationFrame(renderParallax);
+      } else {
+        rafId = null;
       }
     }
 
-    function requestParallaxTick() {
-      if (!ticking) {
-        ticking = true;
-        window.requestAnimationFrame(updateParallax);
-      }
+    function kick() {
+      sampleTargets();
+      if (!rafId) rafId = window.requestAnimationFrame(renderParallax);
     }
 
-    window.addEventListener('scroll', requestParallaxTick, { passive: true });
-    window.addEventListener('resize', requestParallaxTick, { passive: true });
-    updateParallax();
+    sampleTargets();
+    curHeroProg = targetHeroProg;
+    curAboutProg = targetAboutProg;
+    renderParallax();
 
-    // Smooth lerped 2.5D pointer depth across all 5 hero layers on desktop fine pointers
-    if (desktopPointerQuery.matches) {
-      function tickPointer() {
-        if (isReduced) {
-          pointerRaf = null;
-          return;
-        }
-        curPx += (targetPx - curPx) * 0.085;
-        curPy += (targetPy - curPy) * 0.085;
-        updateParallax();
-        if (Math.abs(targetPx - curPx) > 0.002 || Math.abs(targetPy - curPy) > 0.002) {
-          pointerRaf = window.requestAnimationFrame(tickPointer);
-        } else {
-          pointerRaf = null;
-        }
-      }
+    window.addEventListener('scroll', kick, { passive: true });
+    window.addEventListener('resize', kick, { passive: true });
 
+    if (finePointerQuery.matches) {
       heroEl.addEventListener(
         'pointermove',
         (e) => {
-          if (isReduced) return;
           const rect = heroEl.getBoundingClientRect();
           targetPx = Math.max(-0.5, Math.min(0.5, (e.clientX - rect.left) / rect.width - 0.5));
           targetPy = Math.max(-0.5, Math.min(0.5, (e.clientY - rect.top) / rect.height - 0.5));
-          if (!pointerRaf) tickPointer();
+          if (!rafId) rafId = window.requestAnimationFrame(renderParallax);
         },
         { passive: true }
       );
-
       heroEl.addEventListener(
         'pointerleave',
         () => {
           targetPx = 0;
           targetPy = 0;
-          if (!pointerRaf && !isReduced) tickPointer();
+          if (!rafId) rafId = window.requestAnimationFrame(renderParallax);
         },
         { passive: true }
       );
@@ -210,60 +257,43 @@
   }
 
   /* -----------------------------------------------------------------------
-     2. TACTILE 3D MOUSE HOVER TILT + SPOTLIGHT GLARE ON QUICK-ACTION CARDS
+     3. MINIMAL 3D HOVER TILT + SOFT GLARE (PAGEANT + 3 PLAN CARDS)
      ----------------------------------------------------------------------- */
-  function initQuickActionTiltCards() {
-    if (!desktopPointerQuery.matches) return;
+  if (!isReduced && finePointerQuery.matches) {
+    const MAX_TILT_X = 3.5;
+    const MAX_TILT_Y = 4.2;
 
-    const cards = document.querySelectorAll('[data-tilt-card]');
-    const MAX_TILT_X = 8; // degrees
-    const MAX_TILT_Y = 9; // degrees
-
-    cards.forEach((card) => {
+    document.querySelectorAll('[data-tilt-card]').forEach((card) => {
       let rafId = null;
       let targetRx = 0;
       let targetRy = 0;
       let curRx = 0;
       let curRy = 0;
-      let isHovering = false;
+      let hovering = false;
 
-      function animateTilt() {
-        if (isReduced) {
-          rafId = null;
-          card.style.transform = '';
-          return;
-        }
+      function animate() {
+        curRx += (targetRx - curRx) * 0.14;
+        curRy += (targetRy - curRy) * 0.14;
+        const liftY = hovering ? -4 : 0;
+        const scale = hovering ? 1.008 : 1;
 
-        curRx += (targetRx - curRx) * 0.15;
-        curRy += (targetRy - curRy) * 0.15;
+        card.style.transform = `perspective(1100px) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg) translate3d(0, ${liftY}px, 0) scale(${scale})`;
 
-        const liftY = isHovering ? -6 : 0;
-        const scale = isHovering ? 1.018 : 1;
-
-        card.style.transform =
-          `perspective(1000px) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg) translate3d(0, ${liftY}px, 0) scale(${scale})`;
-
-        // Feed inner Z-layer parallax offsets to CSS custom properties
-        card.style.setProperty('--tilt-x', `${(curRy * 1.15).toFixed(2)}px`);
-        card.style.setProperty('--tilt-y', `${(-curRx * 1.15).toFixed(2)}px`);
-
-        if (isHovering || Math.abs(targetRx - curRx) > 0.05 || Math.abs(targetRy - curRy) > 0.05) {
-          rafId = window.requestAnimationFrame(animateTilt);
+        if (hovering || Math.abs(targetRx - curRx) > 0.04 || Math.abs(targetRy - curRy) > 0.04) {
+          rafId = window.requestAnimationFrame(animate);
         } else {
           rafId = null;
           card.style.transform = '';
-          card.style.setProperty('--tilt-x', '0px');
-          card.style.setProperty('--tilt-y', '0px');
+          card.classList.remove('is-tilting');
         }
       }
 
       card.addEventListener(
         'pointerenter',
         () => {
-          if (isReduced) return;
-          isHovering = true;
-          card.classList.add('is-tilting');
-          if (!rafId) rafId = window.requestAnimationFrame(animateTilt);
+          hovering = true;
+          card.classList.add('is-tilting', 'is-hovering');
+          if (!rafId) rafId = window.requestAnimationFrame(animate);
         },
         { passive: true }
       );
@@ -271,20 +301,14 @@
       card.addEventListener(
         'pointermove',
         (e) => {
-          if (isReduced) return;
           const rect = card.getBoundingClientRect();
           const relX = (e.clientX - rect.left) / rect.width;
           const relY = (e.clientY - rect.top) / rect.height;
-          const nx = relX - 0.5;
-          const ny = relY - 0.5;
-
-          targetRy = nx * MAX_TILT_Y * 2;
-          targetRx = -ny * MAX_TILT_X * 2;
-
+          targetRy = (relX - 0.5) * MAX_TILT_Y * 2;
+          targetRx = -(relY - 0.5) * MAX_TILT_X * 2;
           card.style.setProperty('--glow-x', `${(relX * 100).toFixed(1)}%`);
           card.style.setProperty('--glow-y', `${(relY * 100).toFixed(1)}%`);
-
-          if (!rafId) rafId = window.requestAnimationFrame(animateTilt);
+          if (!rafId) rafId = window.requestAnimationFrame(animate);
         },
         { passive: true }
       );
@@ -292,11 +316,11 @@
       card.addEventListener(
         'pointerleave',
         () => {
-          isHovering = false;
+          hovering = false;
           targetRx = 0;
           targetRy = 0;
-          card.classList.remove('is-tilting');
-          if (!rafId && !isReduced) rafId = window.requestAnimationFrame(animateTilt);
+          card.classList.remove('is-hovering');
+          if (!rafId) rafId = window.requestAnimationFrame(animate);
         },
         { passive: true }
       );
@@ -304,92 +328,38 @@
   }
 
   /* -----------------------------------------------------------------------
-     3. HERO ENTRANCE & SCROLL-TRIGGERED SECTION REVEALS
+     4. SMOOTH STAGGERED SCROLL REVEALS
      ----------------------------------------------------------------------- */
-  function initReveals() {
-    if (isReduced) return;
+  if (!isReduced && 'IntersectionObserver' in window) {
+    root.classList.add('is-reveal-armed');
 
-    const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
-
-    if (hasGSAP) {
-      const gsap = window.gsap;
-      const ScrollTrigger = window.ScrollTrigger;
-      gsap.registerPlugin(ScrollTrigger);
-
-      const heroItems = document.querySelectorAll('[data-hero-enter]');
-      gsap.from(heroItems, {
-        y: 16,
-        opacity: 0,
-        duration: 0.62,
-        stagger: 0.06,
-        ease: 'expo.out',
-        clearProps: 'transform,opacity',
+    document.querySelectorAll('[data-reveal-group]').forEach((group) => {
+      const items = group.querySelectorAll('[data-reveal-item]');
+      items.forEach((item, idx) => {
+        item.style.setProperty('--reveal-delay', `${Math.min(idx, 6) * 70}ms`);
       });
-
-      gsap.utils.toArray('[data-reveal]').forEach((el) => {
-        gsap.from(el, {
-          y: 16,
-          opacity: 0,
-          duration: 0.5,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: el,
-            start: 'top 90%',
-            once: true,
-          },
-        });
-      });
-
-      gsap.utils.toArray('[data-reveal-group]').forEach((group) => {
-        const items = group.querySelectorAll('[data-reveal-item]');
-        if (!items.length) return;
-        gsap.from(items, {
-          y: 18,
-          opacity: 0,
-          duration: 0.5,
-          stagger: 0.065,
-          ease: 'power2.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: {
-            trigger: group,
-            start: 'top 88%',
-            once: true,
-          },
-        });
-      });
-      return;
-    }
-
-    // Native IntersectionObserver fallback
-    if (!('IntersectionObserver' in window)) return;
-    const els = document.querySelectorAll('[data-reveal], [data-reveal-item]');
-    els.forEach((el) => {
-      el.style.opacity = '0';
-      el.style.transform = 'translateY(14px)';
-      el.style.transition = 'opacity 420ms cubic-bezier(0.22,1,0.36,1), transform 420ms cubic-bezier(0.22,1,0.36,1)';
     });
 
     const obs = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          entry.target.style.opacity = '1';
-          entry.target.style.transform = 'translateY(0)';
-          window.setTimeout(() => {
-            entry.target.style.transform = '';
-            entry.target.style.transition = '';
-          }, 460);
-          obs.unobserve(entry.target);
+          const el = entry.target;
+          if (el.hasAttribute('data-reveal-group')) {
+            el.querySelectorAll('[data-reveal-item]').forEach((child) => {
+              child.classList.add('is-revealed');
+            });
+          } else {
+            el.classList.add('is-revealed');
+          }
+          obs.unobserve(el);
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
     );
-    els.forEach((el) => obs.observe(el));
-  }
 
-  applyMotionState();
-  initHeroScrollParallax();
-  initQuickActionTiltCards();
-  initReveals();
+    document.querySelectorAll('[data-reveal], [data-reveal-group]').forEach((el) => {
+      obs.observe(el);
+    });
+  }
 })();

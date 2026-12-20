@@ -1,13 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-motion="full">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ABECON 2027 — 30th PSABE-PPG Mindanao Wide Convention</title>
+  <title>ABECON 2027 — 30th PSABE-PPG Mindanao-Wide Convention</title>
   <meta
     name="description"
-    content="ABECON 2027 — 30th PSABE-PPG Mindanao Wide Convention. January 27–31, 2027 at the University of Southern Mindanao. Celebrating Mindanao's Agricultural Engineering Community."
+    content="30th PSABE-PPG Mindanao-Wide Convention (ABECON 2027) at the University of Southern Mindanao — bringing together learners, leaders, and future Agricultural and Biosystems Engineers."
   />
+  <meta name="theme-color" content="#1B4332" />
   <link rel="icon" type="image/png" href="assets/img/abecon-round-logo.png" />
 
   <!-- Google Fonts: Bricolage Grotesque + Plus Jakarta Sans + JetBrains Mono -->
@@ -18,7 +19,7 @@
     rel="stylesheet"
   />
 
-  <!-- Reusable ABECON 2027 Design System Stylesheets -->
+  <!-- Modular ABECON 2027 Stylesheets -->
   <link rel="stylesheet" href="css/tokens.css" />
   <link rel="stylesheet" href="css/components.css" />
   <link rel="stylesheet" href="css/homepage.css" />
@@ -26,16 +27,14 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- =========================================================
-       1. NAVIGATION / STICKY HEADER
-       ========================================================= -->
+  <!-- 1. STICKY HEADER -->
   <header class="site-header" id="site-header">
     <div class="container site-header__inner">
-      <a class="brand-lockup" href="#hero" aria-label="ABECON 2027 Home">
+      <a class="brand-lockup" href="#hero" data-scroll-top aria-label="ABECON 2027 Home">
         <img
           class="brand-lockup__logo"
           src="assets/img/abecon-round-logo.png"
-          alt="ABECON 2027 official seal"
+          alt="ABECON 2027 seal"
           width="44"
           height="44"
         />
@@ -46,22 +45,28 @@
       </a>
 
       <nav class="site-nav" aria-label="Primary navigation">
-        <a class="site-nav__link is-active" href="#hero" aria-current="page">Home</a>
-        <a class="site-nav__link" href="#explore" data-route="edutour">EduTour</a>
-        <a class="site-nav__link" href="#explore" data-route="pageant">Pageant</a>
-        <a class="site-nav__link" href="#explore" data-route="merchandise">Merchandise</a>
-        <a class="site-nav__link" href="#explore" data-route="leaderboard">Leaderboard</a>
-        <a class="site-nav__link" href="#footer" data-route="tribute">Tribute &amp; Sponsors</a>
+        <a class="site-nav__link is-active" href="#hero" data-scroll-top aria-current="page">Home</a>
+        <a class="site-nav__link" href="#edutour" data-route="edutour">EduTour</a>
+        <a class="site-nav__link" href="#pageant" data-route="pageant">Pageant</a>
+        <a class="site-nav__link" href="#merchandise" data-route="merchandise">Merchandise</a>
+        <a class="site-nav__link" href="#leaderboard" data-route="leaderboard">Leaderboard</a>
+        <a class="site-nav__link" href="#tribute" data-route="tribute">Tribute &amp; Sponsors</a>
       </nav>
 
       <div class="site-header__actions">
         <a class="btn btn--secondary btn--md site-header__login" href="#login" data-route="login">
-          Log in
+          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+            <polyline points="10 17 15 12 10 7" />
+            <line x1="15" x2="3" y1="12" y2="12" />
+          </svg>
+          <span>Log in</span>
         </a>
-        <a class="btn btn--primary btn--md" href="#register" data-route="register">
+        <a class="btn btn--primary btn--md site-header__register" href="#register" data-route="register">
           <span>Register</span>
-          <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
           </svg>
         </a>
         <button
@@ -78,9 +83,10 @@
         </button>
       </div>
     </div>
+    <div class="site-header__progress" id="scroll-progress" aria-hidden="true"></div>
   </header>
 
-  <!-- Accessible Mobile Navigation Drawer -->
+  <!-- Accessible Mobile Drawer -->
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
   <aside
     class="mobile-drawer"
@@ -92,7 +98,7 @@
   >
     <div>
       <div class="mobile-drawer__head">
-        <a class="brand-lockup" href="#hero" data-close-drawer>
+        <a class="brand-lockup" href="#hero" data-scroll-top data-close-drawer>
           <img
             class="brand-lockup__logo"
             src="assets/img/abecon-round-logo.png"
@@ -111,68 +117,40 @@
       </div>
 
       <nav class="mobile-drawer__nav" aria-label="Mobile navigation links">
-        <a class="mobile-drawer__link is-active" href="#hero" data-close-drawer aria-current="page">
-          <span>Home</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-        <a class="mobile-drawer__link" href="#explore" data-route="edutour" data-close-drawer>
-          <span>EduTour</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-        <a class="mobile-drawer__link" href="#explore" data-route="pageant" data-close-drawer>
-          <span>Pageant</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-        <a class="mobile-drawer__link" href="#explore" data-route="merchandise" data-close-drawer>
-          <span>Merchandise</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-        <a class="mobile-drawer__link" href="#explore" data-route="leaderboard" data-close-drawer>
-          <span>Leaderboard</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-        <a class="mobile-drawer__link" href="#footer" data-route="tribute" data-close-drawer>
-          <span>Tribute &amp; Sponsors</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
+        <a class="mobile-drawer__link is-active" href="#hero" data-scroll-top data-close-drawer aria-current="page">Home</a>
+        <a class="mobile-drawer__link" href="#edutour" data-route="edutour" data-close-drawer>EduTour</a>
+        <a class="mobile-drawer__link" href="#pageant" data-route="pageant" data-close-drawer>Pageant</a>
+        <a class="mobile-drawer__link" href="#merchandise" data-route="merchandise" data-close-drawer>Merchandise</a>
+        <a class="mobile-drawer__link" href="#leaderboard" data-route="leaderboard" data-close-drawer>Leaderboard</a>
+        <a class="mobile-drawer__link" href="#tribute" data-route="tribute" data-close-drawer>Tribute &amp; Sponsors</a>
       </nav>
     </div>
 
     <div class="mobile-drawer__ctas">
       <a class="btn btn--primary btn--lg" href="#register" data-route="register" data-close-drawer>
         <span>Register as a Delegate</span>
-        <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 12h14" />
+          <path d="m12 5 7 7-7 7" />
         </svg>
       </a>
       <a class="btn btn--secondary btn--lg" href="#login" data-route="login" data-close-drawer>
-        Log in to Delegate Portal
+        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+          <polyline points="10 17 15 12 10 7" />
+          <line x1="15" x2="3" y1="12" y2="12" />
+        </svg>
+        <span>Log in</span>
       </a>
     </div>
   </aside>
 
   <main id="main-content">
-    <!-- =========================================================
-         2. HERO SECTION — MAIN ABECON 2027 EXPERIENCE
-         ========================================================= -->
+    <!-- 2. HERO SECTION — 100VH 5-LAYER PARALLAX STAGE -->
     <section class="hero" id="hero" aria-label="ABECON 2027 Convention Hero">
-      <!-- Depth Layer 0: Warm Golden Dawn Halo -->
-      <div class="hero__dawn-glow" data-parallax-speed="0.06" aria-hidden="true"></div>
+      <div class="hero__dawn-glow" aria-hidden="true"></div>
 
-      <!-- Depth Layer 3: Smart Agricultural Drone (Upper-Right Airspace) -->
-      <div class="hero__drone-layer" data-parallax-speed="-0.16" data-pointer-depth="16" aria-hidden="true">
+      <div class="hero__drone-layer" aria-hidden="true">
         <img
           class="hero__drone-img"
           src="assets/img/drone.png"
@@ -183,71 +161,59 @@
         />
       </div>
 
-      <!-- Focal Centerpiece (Visually Stable Anchor) -->
       <div class="hero__content">
-        <div class="eyebrow-badge eyebrow-badge--venue hero__venue-pill" data-hero-enter>
-          <span class="eyebrow-badge__dot" aria-hidden="true"></span>
-          <span>January 27–31, 2027 &nbsp;&middot;&nbsp; University of Southern Mindanao</span>
-        </div>
+        <p class="hero__venue-line" data-hero-enter="1">
+          January 27–31, 2027 &nbsp;&middot;&nbsp; University of Southern Mindanao
+        </p>
 
         <img
           class="hero__lockup"
           src="assets/img/psabe-30th-lockup.png"
-          alt="30th PSABE-PPG Mindanao Wide Convention"
+          alt="30th PSABE-PPG Mindanao-Wide Convention"
           width="395"
           height="80"
-          data-hero-enter
+          data-hero-enter="2"
         />
 
-        <h1 class="sr-only">ABECON 2027 — 30th PSABE-PPG Mindanao Wide Convention</h1>
+        <h1 class="sr-only">ABECON 2027 — 30th PSABE-PPG Mindanao-Wide Convention</h1>
         <img
           class="hero__wordmark"
           src="assets/img/abecon-2027-wordmark.png"
           alt="ABECON 2027 official logotype with Mt. Apo silhouette"
           width="575"
           height="273"
-          data-hero-enter
+          data-hero-enter="3"
         />
 
-        <div class="hero__ctas" data-hero-enter>
+        <div class="hero__ctas" data-hero-enter="4">
           <a class="btn btn--primary btn--lg" href="#register" data-route="register">
             <span>Register as a Delegate</span>
-            <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
             </svg>
           </a>
           <a class="btn btn--secondary btn--lg" href="#about">
-            <span>Explore the Convention</span>
-            <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
             </svg>
+            <span>Explore the Convention</span>
           </a>
         </div>
-
-        <a class="hero__scroll-cue" href="#countdown" data-hero-enter>
-          <span>Scroll to explore</span>
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M12 5v14M19 12l-7 7-7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
       </div>
 
-      <!-- Multi-Layer 2.5D Hero Landscape (4 Perfectly Registered 2000x1000 Separated PNG Layers) -->
       <div class="hero__landscape-stage" aria-hidden="true">
         <div class="hero__parallax-canvas">
-          <!-- Z1: Far Background — Mt. Apo -->
           <div class="hero__layer hero__layer--mountain" data-parallax-mountain>
             <img src="assets/img/hero-layer-mountain.png" alt="" width="2000" height="1000" />
           </div>
-          <!-- Z2: Midground — Sunlit Back Terraced Hill -->
           <div class="hero__layer hero__layer--hill-back" data-parallax-hill-back>
             <img src="assets/img/hero-layer-hill-back.png" alt="" width="2000" height="1000" />
           </div>
-          <!-- Z3: Midground Subject — Grounded Agricultural Tractor -->
           <div class="hero__layer hero__layer--tractor" data-parallax-tractor>
             <img src="assets/img/hero-layer-tractor.png" alt="" width="2000" height="1000" />
           </div>
-          <!-- Z4: Foreground — Lush Deep-Forest Curved Terraced Hill -->
           <div class="hero__layer hero__layer--hill-front" data-parallax-hill-front>
             <img src="assets/img/hero-layer-hill-front.png" alt="" width="2000" height="1000" />
           </div>
@@ -255,9 +221,7 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         3. EVENT COUNTDOWN & INFORMATION BAND
-         ========================================================= -->
+    <!-- 3. COUNTDOWN BAND -->
     <section class="countdown-section on-dark" id="countdown" aria-labelledby="countdown-heading">
       <div class="pillar-ribbon" aria-hidden="true">
         <span class="pillar-ribbon__seg--green"></span>
@@ -268,9 +232,6 @@
 
       <div class="container countdown__inner">
         <div class="countdown__info" data-reveal>
-          <span class="eyebrow-badge eyebrow-badge--gold-dark">
-            Countdown to Opening Day &nbsp;&middot;&nbsp; UTC+8
-          </span>
           <h2 class="countdown__date" id="countdown-heading">January 27–31, 2027</h2>
           <p class="countdown__venue">University of Southern Mindanao &middot; Kabacan, Cotabato</p>
           <p class="countdown__status" id="countdown-status" aria-live="polite"></p>
@@ -279,7 +240,7 @@
         <div
           class="countdown__timer"
           role="timer"
-          aria-label="Time remaining until ABECON 2027 opens on January 27, 2027"
+          aria-label="Time remaining until ABECON 2027 opens"
           data-reveal-group
         >
           <div class="countdown__unit" data-reveal-item>
@@ -302,105 +263,119 @@
             <span class="countdown__label">Seconds</span>
           </div>
         </div>
-
-        <div class="countdown__cta-wrap" data-reveal>
-          <a class="btn btn--gold btn--lg" href="#register" data-route="register">
-            <span>Register as a Delegate</span>
-            <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </a>
-        </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         3.5. ABOUT SECTION — 30TH PSABE-PPG MINDANAO WIDE CONVENTION
-         ========================================================= -->
+    <!-- 4. ABOUT SECTION -->
     <section class="about-section" id="about" aria-labelledby="about-heading">
       <div class="container about__grid">
-        <div class="about__story" data-reveal>
-          <span class="eyebrow-badge eyebrow-badge--green">About ABECON 2027</span>
-          <h2 class="section-title" id="about-heading">
-            Three Decades of Mindanao’s Agricultural &amp; Biosystems Engineering Community
-          </h2>
-          <p class="about__lead">
-            The <strong>30th PSABE-PPG Mindanao Wide Convention (ABECON 2027)</strong> gathers student delegates, educators, and future agricultural and biosystems engineers from chapters across Mindanao at the <strong>University of Southern Mindanao</strong>.
-          </p>
-          <p class="about__body">
-            Over five days of technical competitions, educational field tours, creative showcases, and fellowship, ABECON celebrates Mindanao’s rich agricultural heritage while championing resilient, modern engineering solutions.
-          </p>
-
-          <blockquote class="about__theme-quote">
-            <span class="about__theme-label">Official Convention Theme</span>
-            <p class="about__theme-text">
-              “KUTA WATO: Advancing Agricultural and Biosystems Frontiers through Resilient Modernization for Inclusive and Sustainable Prosperity”
-            </p>
-          </blockquote>
-        </div>
-
-        <aside class="about__card" data-reveal aria-label="Convention quick facts">
-          <div class="about__visual">
+        <!-- Left: Colorful 30th Milestone Visual Showcase -->
+        <div class="about__showcase" data-reveal>
+          <div class="about__stage">
             <img
-              class="about__visual-pattern"
+              class="about__stage-bg"
               src="assets/img/bg-agriculture.png"
               alt=""
               aria-hidden="true"
               loading="lazy"
             />
             <img
-              class="about__visual-crest"
-              src="assets/img/abecon-round-logo.png"
-              alt="ABECON 2027 official round emblem"
-              width="176"
-              height="176"
+              class="about__stage-crop about__stage-crop--rice"
+              data-about-rice
+              src="assets/img/rice.png"
+              alt=""
+              aria-hidden="true"
               loading="lazy"
             />
-            <span class="about__visual-caption">30th Milestone Edition &middot; Kabacan, Cotabato</span>
+            <img
+              class="about__stage-crop about__stage-crop--cacao"
+              data-about-cacao
+              src="assets/img/cacao.png"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+            />
+            <img
+              class="about__stage-crest"
+              src="assets/img/abecon-round-logo.png"
+              alt="ABECON 2027 official round emblem"
+              width="210"
+              height="210"
+              loading="lazy"
+            />
+            <div class="about__stage-caption">
+              <span>Hosted by University of Southern Mindanao</span>
+              <span class="about__stage-loc">Kabacan, Cotabato</span>
+            </div>
           </div>
 
-          <dl class="about__facts">
-            <div class="about__fact">
-              <dt>Edition</dt>
-              <dd>30th Mindanao Wide</dd>
+          <dl class="about__metrics" aria-label="Convention milestones">
+            <div class="about__metric about__metric--green">
+              <dd>30th</dd>
+              <dt>Mindanao Wide Edition</dt>
             </div>
-            <div class="about__fact">
-              <dt>Schedule</dt>
-              <dd>Jan 27–31, 2027</dd>
+            <div class="about__metric about__metric--gold">
+              <dd>16</dd>
+              <dt>Participating SUCs</dt>
             </div>
-            <div class="about__fact">
-              <dt>Host University</dt>
-              <dd>University of Southern Mindanao</dd>
+            <div class="about__metric about__metric--blue">
+              <dd>5 Days</dd>
+              <dt>Contests &amp; Field Tours</dt>
+            </div>
+            <div class="about__metric about__metric--crimson">
+              <dd>1,000+</dd>
+              <dt>ABE Delegates</dt>
             </div>
           </dl>
-        </aside>
+        </div>
+
+        <!-- Right: Story & Official Theme -->
+        <div class="about__story" data-reveal>
+          <h2 class="section-title" id="about-heading">
+            Three Decades of Strength, Resilience, and Shared Purpose
+          </h2>
+          <p class="about__lead">
+            For the <strong>30th PSABE-PPG Mindanao-Wide Convention (ABECON 2027)</strong>,
+            learners, leaders, and future Agricultural and Biosystems Engineers gather at the
+            <strong>University of Southern Mindanao</strong> — united in advancing a profession that
+            serves both industries and farming communities.
+          </p>
+
+          <figure class="about__theme-card">
+            <div class="pillar-ribbon" aria-hidden="true">
+              <span class="pillar-ribbon__seg--green"></span>
+              <span class="pillar-ribbon__seg--gold"></span>
+              <span class="pillar-ribbon__seg--blue"></span>
+              <span class="pillar-ribbon__seg--crimson"></span>
+            </div>
+            <div class="about__theme-body">
+              <figcaption class="about__theme-label">Official Convention Theme</figcaption>
+              <blockquote class="about__theme-text">
+                “KUTA WATO: Advancing Agricultural and Biosystems Frontiers through Resilient
+                Modernization for Inclusive and Sustainable Prosperity”
+              </blockquote>
+            </div>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         4. EVENT HIGHLIGHTS — 7 FLAGSHIP CONVENTION EXPERIENCES
-         ========================================================= -->
+    <!-- 5. EVENT HIGHLIGHTS -->
     <section class="highlights-section" id="highlights" aria-labelledby="highlights-heading">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__left">
-            <span class="eyebrow-badge eyebrow-badge--crimson">Convention Events</span>
             <h2 class="section-title" id="highlights-heading">Event Highlights</h2>
           </div>
           <p class="section-desc">
-            Seven flagship competitions, showcases, and celebrations spotlighting Mindanaoan excellence in engineering, culture, sports, and artistry.
+            Seven convention tracks turning knowledge, artistry, athletics, and advocacy into
+            meaningful action across Mindanao chapters.
           </p>
         </div>
 
         <!-- Featured Highlight: Mr. & Ms. PSABE-PPG -->
-        <a
-          class="event-feature on-dark"
-          href="#pageant"
-          data-route="pageant"
-          data-reveal
-          data-tilt-card
-        >
-          <span class="qa-card__glare" aria-hidden="true"></span>
+        <a class="event-feature on-dark" href="#pageant" data-route="pageant" data-reveal data-tilt-card>
+          <span class="card-glare" aria-hidden="true"></span>
           <img
             class="event-feature__weave"
             src="assets/img/bg-north-cotabato.png"
@@ -410,20 +385,17 @@
           />
 
           <div class="event-feature__copy">
-            <span class="eyebrow-badge eyebrow-badge--gold-dark">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M12 3l2.2 6.2L20.5 11l-6.3 1.8L12 19l-2.2-6.2L3.5 11l6.3-1.8L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
-              </svg>
-              <span>Flagship Convention Highlight</span>
-            </span>
             <h3 class="event-feature__title">Mr. &amp; Ms. PSABE-PPG</h3>
             <p class="event-feature__desc">
-              The grandest ceremonial stage of ABECON 2027 — celebrating poise, agricultural advocacy, leadership, and Mindanaoan cultural pride across participating SUC chapters.
+              Chapter ambassadors from participating Mindanao SUCs step forward in poise,
+              agricultural advocacy, and service — carrying the voice of the farming communities we
+              serve to Coronation &amp; Cultural Night.
             </p>
             <span class="event-feature__cta">
               <span>Explore Candidates &amp; Pageant</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <svg class="btn__icon btn__icon--up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
               </svg>
             </span>
           </div>
@@ -443,249 +415,173 @@
           </div>
         </a>
 
-        <!-- 6 Official Event Tracks (Using Official event_icons.zip Artwork) -->
+        <!-- 6 Official Event Track Cards -->
         <div class="events-grid" data-reveal-group>
-          <!-- 01. ABE FIESTA -->
-          <a class="event-card event-card--green" href="#abefiesta" data-route="abefiesta" data-reveal-item data-tilt-card>
-            <span class="qa-card__glare" aria-hidden="true"></span>
+          <article class="event-card event-card--green" data-reveal-item>
             <div class="event-card__top">
               <div class="event-card__icon-frame">
-                <img src="assets/img/events/abefiesta.png" alt="ABE Fiesta official event icon" width="76" height="76" loading="lazy" />
+                <img src="assets/img/events/abefiesta.png" alt="ABE Fiesta official icon" width="68" height="68" loading="lazy" />
               </div>
-              <span class="event-card__index">01 &middot; Festival</span>
+              <span class="event-card__category">Festival</span>
             </div>
             <div class="event-card__body">
-              <h3 class="event-card__title">ABE FIESTA</h3>
+              <h3 class="event-card__title">ABE Fiesta</h3>
               <p class="event-card__desc">
-                Vibrant chapter parades, opening festivities, and Mindanao-wide fellowship gatherings.
+                Opening parades, chapter fellowship, and gatherings celebrating the solidarity of Mindanao’s ABE community.
               </p>
             </div>
-            <span class="event-card__foot">
-              <span>View details</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
+          </article>
 
-          <!-- 02. ABELYMPICS -->
-          <a class="event-card event-card--crimson" href="#abelympics" data-route="abelympics" data-reveal-item data-tilt-card>
-            <span class="qa-card__glare" aria-hidden="true"></span>
+          <article class="event-card event-card--crimson" data-reveal-item>
             <div class="event-card__top">
               <div class="event-card__icon-frame">
-                <img src="assets/img/events/abelympics.png" alt="ABElympics official event icon" width="76" height="76" loading="lazy" />
+                <img src="assets/img/events/abelympics.png" alt="ABElympics official icon" width="68" height="68" loading="lazy" />
               </div>
-              <span class="event-card__index">02 &middot; Sports &amp; Esports</span>
+              <span class="event-card__category">Sports &amp; Esports</span>
             </div>
             <div class="event-card__body">
-              <h3 class="event-card__title">ABELYMPICS</h3>
+              <h3 class="event-card__title">ABElympics</h3>
               <p class="event-card__desc">
-                Competitive team athletics, court showdowns, and esports tournaments across SUCs.
+                Team athletics, court games, and esports building resilience, sportsmanship, and camaraderie across SUCs.
               </p>
             </div>
-            <span class="event-card__foot">
-              <span>View details</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
+          </article>
 
-          <!-- 03. HUSAY AT TALINO -->
-          <a class="event-card event-card--gold" href="#husay-at-talino" data-route="husay-at-talino" data-reveal-item data-tilt-card>
-            <span class="qa-card__glare" aria-hidden="true"></span>
+          <article class="event-card event-card--gold" data-reveal-item>
             <div class="event-card__top">
               <div class="event-card__icon-frame">
-                <img src="assets/img/events/husay-at-talino.png" alt="Husay at Talino official event icon" width="76" height="76" loading="lazy" />
+                <img src="assets/img/events/husay-at-talino.png" alt="Husay at Talino official icon" width="68" height="68" loading="lazy" />
               </div>
-              <span class="event-card__index">03 &middot; Academics</span>
+              <span class="event-card__category">Academics</span>
             </div>
             <div class="event-card__body">
-              <h3 class="event-card__title">HUSAY AT TALINO</h3>
+              <h3 class="event-card__title">Husay at Talino</h3>
               <p class="event-card__desc">
-                Engineering quiz bowls, technical problem-solving, and agricultural innovation challenges.
+                Engineering quiz bowls, technical exams, and design challenges sharpening innovation for real agricultural frontiers.
               </p>
             </div>
-            <span class="event-card__foot">
-              <span>View details</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
+          </article>
 
-          <!-- 04. TITIK AT TINIG -->
-          <a class="event-card event-card--blue" href="#titik-at-tinig" data-route="titik-at-tinig" data-reveal-item data-tilt-card>
-            <span class="qa-card__glare" aria-hidden="true"></span>
+          <article class="event-card event-card--blue" data-reveal-item>
             <div class="event-card__top">
               <div class="event-card__icon-frame">
-                <img src="assets/img/events/titik-at-tinig.png" alt="Titik at Tinig official event icon" width="76" height="76" loading="lazy" />
+                <img src="assets/img/events/titik-at-tinig.png" alt="Titik at Tinig official icon" width="68" height="68" loading="lazy" />
               </div>
-              <span class="event-card__index">04 &middot; Literary &amp; Speech</span>
+              <span class="event-card__category">Literary &amp; Speech</span>
             </div>
             <div class="event-card__body">
-              <h3 class="event-card__title">TITIK AT TINIG</h3>
+              <h3 class="event-card__title">Titik at Tinig</h3>
               <p class="event-card__desc">
-                Literary craftsmanship, essay contests, debate, and compelling public speaking showcases.
+                Essays, debate, and public speaking where future engineers share ideas with clarity, integrity, and conviction.
               </p>
             </div>
-            <span class="event-card__foot">
-              <span>View details</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
+          </article>
 
-          <!-- 05. HUGIS AT KULAY -->
-          <a class="event-card event-card--gold" href="#hugis-at-kulay" data-route="hugis-at-kulay" data-reveal-item data-tilt-card>
-            <span class="qa-card__glare" aria-hidden="true"></span>
+          <article class="event-card event-card--gold" data-reveal-item>
             <div class="event-card__top">
               <div class="event-card__icon-frame">
-                <img src="assets/img/events/hugis-at-kulay.png" alt="Hugis at Kulay official event icon" width="76" height="76" loading="lazy" />
+                <img src="assets/img/events/hugis-at-kulay.png" alt="Hugis at Kulay official icon" width="68" height="68" loading="lazy" />
               </div>
-              <span class="event-card__index">05 &middot; Visual Arts</span>
+              <span class="event-card__category">Visual Arts</span>
             </div>
             <div class="event-card__body">
-              <h3 class="event-card__title">HUGIS AT KULAY</h3>
+              <h3 class="event-card__title">Hugis at Kulay</h3>
               <p class="event-card__desc">
-                Painting, poster design, photography, and visual storytelling rooted in Mindanaoan identity.
+                Painting, poster design, and photography giving visual voice to Mindanao’s land, heritage, and farming communities.
               </p>
             </div>
-            <span class="event-card__foot">
-              <span>View details</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
+          </article>
 
-          <!-- 06. SINING AT SAYA -->
-          <a class="event-card event-card--crimson" href="#sining-at-saya" data-route="sining-at-saya" data-reveal-item data-tilt-card>
-            <span class="qa-card__glare" aria-hidden="true"></span>
+          <article class="event-card event-card--crimson" data-reveal-item>
             <div class="event-card__top">
               <div class="event-card__icon-frame">
-                <img src="assets/img/events/sining-at-saya.png" alt="Sining at Saya official event icon" width="76" height="76" loading="lazy" />
+                <img src="assets/img/events/sining-at-saya.png" alt="Sining at Saya official icon" width="68" height="68" loading="lazy" />
               </div>
-              <span class="event-card__index">06 &middot; Performing Arts</span>
+              <span class="event-card__category">Performing Arts</span>
             </div>
             <div class="event-card__body">
-              <h3 class="event-card__title">SINING AT SAYA</h3>
+              <h3 class="event-card__title">Sining at Saya</h3>
               <p class="event-card__desc">
-                Vocal harmonies, live acoustic sets, and spirited cultural dance performances on stage.
+                Vocal harmonies, acoustic sets, and cultural dance honoring the shared spirit of chapters standing together.
               </p>
             </div>
-            <span class="event-card__foot">
-              <span>View details</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </span>
-          </a>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- =========================================================
-         5. QUICK ACTIONS — 3 ESSENTIAL CONVENTION DESTINATIONS
-         ========================================================= -->
+    <!-- 6. QUICK ACTIONS — 3 COLORFUL TEXTURED DESTINATION CARDS -->
     <section class="explore-section" id="explore" aria-labelledby="explore-heading">
       <div class="container">
         <div class="section-header" data-reveal>
           <div class="section-header__left">
-            <span class="eyebrow-badge eyebrow-badge--green">Quick Actions</span>
             <h2 class="section-title" id="explore-heading">Plan &amp; Track Your Convention</h2>
           </div>
           <p class="section-desc">
-            Direct access to Mindanao EduTour packages, real-time SUC standings, and the host venue &amp; participating schools directory.
+            Reserve your field tour seat, follow chapter standings as events unfold, and meet the
+            schools and partners building ABECON 2027 together.
           </p>
         </div>
 
         <div class="bento-grid bento-grid--three" data-reveal-group>
-          <!-- 01. EduTour -->
-          <a
-            class="qa-card qa-card--edutour qa-card--dark on-dark"
-            href="#edutour"
-            data-route="edutour"
-            data-reveal-item
-            data-tilt-card
-          >
-            <span class="qa-card__glare" aria-hidden="true"></span>
+          <!-- Blue: EduTour -->
+          <a class="qa-card qa-card--edutour on-dark" href="#edutour" data-route="edutour" data-reveal-item data-tilt-card>
+            <span class="card-glare" aria-hidden="true"></span>
             <img class="qa-card__pattern" src="assets/img/bg-engineering.png" alt="" aria-hidden="true" loading="lazy" />
-
             <div class="qa-card__top">
               <span class="qa-card__icon-box qa-card__icon-box--blue" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                   <path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM16.24 7.76l-2.12 6.36-6.36 2.12 2.12-6.36 6.36-2.12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
-              <span class="qa-card__kicker">01 &middot; Field Experience</span>
+              <span class="qa-card__kicker">Booking Open</span>
             </div>
-
             <div class="qa-card__body">
               <h3 class="qa-card__title">EduTour</h3>
               <p class="qa-card__desc">
-                Explore curated agricultural engineering tours, research stations, and limited-slot packages across Mindanao.
+                Seven agricultural engineering field visits connecting classroom knowledge with real farms, research stations, and communities.
               </p>
             </div>
-
             <span class="qa-card__foot">
               <span>View packages</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <svg class="btn__icon btn__icon--up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
               </svg>
             </span>
           </a>
 
-          <!-- 02. Leaderboard -->
-          <a
-            class="qa-card qa-card--leaderboard qa-card--dark on-dark"
-            href="#leaderboard"
-            data-route="leaderboard"
-            data-reveal-item
-            data-tilt-card
-          >
-            <span class="qa-card__glare" aria-hidden="true"></span>
+          <!-- Burgundy: Leaderboard -->
+          <a class="qa-card qa-card--leaderboard on-dark" href="#leaderboard" data-route="leaderboard" data-reveal-item data-tilt-card>
+            <span class="card-glare" aria-hidden="true"></span>
             <img class="qa-card__pattern" src="assets/img/bg-north-cotabato.png" alt="" aria-hidden="true" loading="lazy" />
-
             <div class="qa-card__top">
               <span class="qa-card__icon-box qa-card__icon-box--crimson" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
                   <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
               </span>
-              <span class="eyebrow-badge eyebrow-badge--gold-dark">
-                <span class="eyebrow-badge__dot eyebrow-badge__dot--pulse" aria-hidden="true"></span>
-                <span>Live</span>
-              </span>
+              <span class="qa-card__kicker">Live Standings</span>
             </div>
-
             <div class="qa-card__body">
               <h3 class="qa-card__title">Leaderboard</h3>
               <p class="qa-card__desc">
-                Track real-time SUC standings, quiz bowl tallies, and convention event rankings as points come in.
+                Follow published SUC chapter standings, academic tallies, and competition rankings across all five days.
               </p>
             </div>
-
             <span class="qa-card__foot">
               <span>View live ranks</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <svg class="btn__icon btn__icon--up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
               </svg>
             </span>
           </a>
 
-          <!-- 03. Host Venue and Participating Schools -->
-          <a
-            class="qa-card qa-card--venue qa-card--dark on-dark"
-            href="#schools"
-            data-route="schools"
-            data-reveal-item
-            data-tilt-card
-          >
-            <span class="qa-card__glare" aria-hidden="true"></span>
+          <!-- Forest Green: Host Venue & Schools -->
+          <a class="qa-card qa-card--venue on-dark" href="#tribute" data-route="tribute" data-reveal-item data-tilt-card>
+            <span class="card-glare" aria-hidden="true"></span>
             <img class="qa-card__pattern" src="assets/img/bg-agriculture.png" alt="" aria-hidden="true" loading="lazy" />
-
             <div class="qa-card__top">
               <span class="qa-card__icon-box qa-card__icon-box--gold" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -693,20 +589,19 @@
                   <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2" />
                 </svg>
               </span>
-              <span class="qa-card__kicker">03 &middot; Campus &amp; Chapters</span>
+              <span class="qa-card__kicker">16 Mindanao SUCs</span>
             </div>
-
             <div class="qa-card__body">
               <h3 class="qa-card__title">Host Venue &amp; Participating Schools</h3>
               <p class="qa-card__desc">
-                Explore the University of Southern Mindanao campus guide and participating PSABE-PPG Mindanao schools.
+                Meet the 16 Mindanao SUCs, our host at University of Southern Mindanao, and the partners supporting this 30th milestone.
               </p>
             </div>
-
             <span class="qa-card__foot">
               <span>Explore venue &amp; schools</span>
-              <svg class="qa-card__arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              <svg class="btn__icon btn__icon--up-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
               </svg>
             </span>
           </a>
@@ -714,13 +609,10 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         6. MERCHANDISE SPOTLIGHT — SINGLE HIGHLIGHT ITEM
-         ========================================================= -->
+    <!-- 7. MERCHANDISE SPOTLIGHT -->
     <section class="merch-section" id="merchandise" aria-labelledby="merch-heading">
       <div class="container">
         <div class="merch-spotlight" data-reveal>
-          <!-- Swap-Ready Highlight Product Visual Frame -->
           <div class="merch-spotlight__media" data-merch-media>
             <div class="merch-spotlight__guide" aria-hidden="true"></div>
             <img
@@ -730,11 +622,6 @@
               aria-hidden="true"
               loading="lazy"
             />
-            <span class="eyebrow-badge eyebrow-badge--venue merch-spotlight__pill">
-              <span class="eyebrow-badge__dot" aria-hidden="true"></span>
-              <span>Limited 30th Edition</span>
-            </span>
-
             <div class="merch-spotlight__placeholder">
               <span class="merch-spotlight__icon" aria-hidden="true">
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
@@ -742,32 +629,33 @@
                 </svg>
               </span>
               <span class="merch-spotlight__slot-label">Featured Merchandise Preview</span>
-              <span class="merch-spotlight__slot-hint">Swap-ready highlight product image</span>
+              <span class="merch-spotlight__slot-hint">Official ABECON 2027 commemorative collection</span>
             </div>
           </div>
 
-          <!-- Editorial Product Spotlight Copy + Merchandise Page CTA -->
           <div class="merch-spotlight__content">
-            <span class="eyebrow-badge eyebrow-badge--green">Official Merchandise</span>
             <h2 class="merch-spotlight__title" id="merch-heading">
               ABECON 2027 Commemorative Convention Apparel
             </h2>
             <p class="merch-spotlight__desc">
-              Carry the pride of the 30th PSABE-PPG Mindanao Wide Convention home. Featuring our flagship commemorative convention shirt alongside official lanyards, pins, and limited-run keepsakes.
+              Carry the mark of the 30th Mindanao-Wide Convention forward. Reserve official shirts,
+              lanyards, pins, and limited keepsakes through the delegate portal.
             </p>
 
-            <ul class="merch-spotlight__chips" aria-label="Merchandise highlights">
+            <ul class="merch-spotlight__chips" aria-label="Merchandise details">
               <li>Official 2027 Edition</li>
-              <li>Delegate Sizing (XS–3XL)</li>
-              <li>Chapter Pre-Orders Available</li>
+              <li>Sizes XS–3XL</li>
+              <li>Limited Stock</li>
             </ul>
 
             <div class="merch-spotlight__actions">
               <a class="btn btn--primary btn--lg" href="#merchandise-page" data-route="merchandise">
-                <span>View Official Merchandise</span>
-                <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" />
+                  <path d="M3 6h18" />
+                  <path d="M16 10a4 4 0 0 1-8 0" />
                 </svg>
+                <span>Shop Official Merchandise</span>
               </a>
             </div>
           </div>
@@ -775,146 +663,72 @@
       </div>
     </section>
 
-    <!-- =========================================================
-         5. PREVIOUS CONVENTIONS — EDITORIAL MASONRY PHOTO GALLERY
-         ========================================================= -->
+    <!-- 8. FROM PAST CONVENTIONS — 5-SLOT EDITORIAL MASONRY -->
     <section class="gallery-section" id="gallery" aria-labelledby="gallery-heading">
       <div class="container">
         <div class="section-header gallery__header" data-reveal>
           <div class="section-header__left">
-            <span class="eyebrow-badge eyebrow-badge--crimson">PSABE-PPG Community Archive</span>
             <h2 class="section-title" id="gallery-heading">From Past Conventions</h2>
             <p class="section-desc">
-              Relive the moments, people, and experiences that bring the PSABE community together.
+              Shared experiences, friendships, and milestones from earlier PSABE-PPG Mindanao-Wide
+              Conventions.
             </p>
           </div>
 
           <a
             class="btn btn--secondary btn--lg"
-            href="#google-drive"
+            href="https://drive.google.com/drive/folders/1p-3Orku6FsRFCUG8hZ6jNbHUqle2D0Hm"
             data-drive-link
             target="_blank"
             rel="noopener noreferrer"
           >
             <span>See More on Google Drive</span>
-            <svg class="btn__icon btn__icon--up-right" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 3h6v6" />
+              <path d="M10 14 21 3" />
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
             </svg>
           </a>
         </div>
 
-        <!-- Asymmetric 3-Column Editorial Masonry (Populated & interactive via js/config.js) -->
         <div class="gallery-masonry" id="gallery-masonry" data-reveal-group>
           <!-- Column 1: Featured Tall Slot 01 -->
-          <article class="gallery-slot gallery-slot--featured" data-slot-id="slot-01" data-tone="sage" data-reveal-item tabindex="0" role="button" aria-label="Past convention photo slot 01: 29th PSABE-PPG Opening Ceremony & Plenary">
+          <button type="button" class="gallery-slot gallery-slot--featured" data-slot-id="slot-01" data-tone="sage" data-reveal-item aria-label="Open photo: ABECON 2025 Fellowship & Awards Night">
             <div class="gallery-slot__guide" aria-hidden="true"></div>
-            <div class="gallery-slot__placeholder">
-              <span class="gallery-slot__cam" aria-hidden="true">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </span>
-              <span class="gallery-slot__index">Archival Slot 01 &middot; Featured</span>
-              <span class="gallery-slot__hint">Ready for verified event photograph</span>
-            </div>
-            <div class="gallery-slot__caption">
-              <span>29th PSABE-PPG Opening Ceremony &amp; Plenary</span>
-              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </div>
-          </article>
+            <div class="gallery-slot__caption">ABECON 2025 Fellowship &amp; Awards Night</div>
+          </button>
 
           <!-- Column 2: Staggered Slots 02 & 03 -->
           <div class="gallery-col">
-            <article class="gallery-slot gallery-slot--tall" data-slot-id="slot-02" data-tone="sand" data-reveal-item tabindex="0" role="button" aria-label="Past convention photo slot 02: Mindanao Delegations Parade & Roll Call">
+            <button type="button" class="gallery-slot gallery-slot--tall" data-slot-id="slot-02" data-tone="sand" data-reveal-item aria-label="Open photo: EduTour Engineering Facility Visit">
               <div class="gallery-slot__guide" aria-hidden="true"></div>
-              <div class="gallery-slot__placeholder">
-                <span class="gallery-slot__cam" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span class="gallery-slot__index">Archival Slot 02</span>
-                <span class="gallery-slot__hint">Ready for verified event photograph</span>
-              </div>
-              <div class="gallery-slot__caption">
-                <span>Mindanao Delegations Parade &amp; Roll Call</span>
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-            </article>
+              <div class="gallery-slot__caption">EduTour Engineering Facility Visit</div>
+            </button>
 
-            <article class="gallery-slot gallery-slot--wide" data-slot-id="slot-03" data-tone="stone" data-reveal-item tabindex="0" role="button" aria-label="Past convention photo slot 03: Agricultural Engineering Expo & Booths">
+            <button type="button" class="gallery-slot gallery-slot--wide" data-slot-id="slot-03" data-tone="stone" data-reveal-item aria-label="Open photo: Mr. & Ms. PSABE-PPG Coronation Night">
               <div class="gallery-slot__guide" aria-hidden="true"></div>
-              <div class="gallery-slot__placeholder">
-                <span class="gallery-slot__cam" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span class="gallery-slot__index">Archival Slot 03</span>
-                <span class="gallery-slot__hint">Ready for verified event photograph</span>
-              </div>
-              <div class="gallery-slot__caption">
-                <span>Agricultural Engineering Expo &amp; Booths</span>
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-            </article>
+              <div class="gallery-slot__caption">Mr. &amp; Ms. PSABE-PPG Coronation Night</div>
+            </button>
           </div>
 
           <!-- Column 3: Offset Staggered Slots 04 & 05 -->
           <div class="gallery-col">
-            <article class="gallery-slot gallery-slot--wide" data-slot-id="slot-04" data-tone="terracotta" data-reveal-item tabindex="0" role="button" aria-label="Past convention photo slot 04: EduTour Field Visits & USM Research">
+            <button type="button" class="gallery-slot gallery-slot--wide" data-slot-id="slot-04" data-tone="terracotta" data-reveal-item aria-label="Open photo: Sayawit Cultural & Stage Showcase">
               <div class="gallery-slot__guide" aria-hidden="true"></div>
-              <div class="gallery-slot__placeholder">
-                <span class="gallery-slot__cam" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span class="gallery-slot__index">Archival Slot 04</span>
-                <span class="gallery-slot__hint">Ready for verified event photograph</span>
-              </div>
-              <div class="gallery-slot__caption">
-                <span>EduTour Field Visits &amp; USM Research</span>
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-            </article>
+              <div class="gallery-slot__caption">Sayawit Cultural &amp; Stage Showcase</div>
+            </button>
 
-            <article class="gallery-slot gallery-slot--tall" data-slot-id="slot-05" data-tone="ochre" data-reveal-item tabindex="0" role="button" aria-label="Past convention photo slot 05: Mr. & Ms. PSABE Cultural Night">
+            <button type="button" class="gallery-slot gallery-slot--tall" data-slot-id="slot-05" data-tone="ochre" data-reveal-item aria-label="Open photo: ABE Fiesta Fire Dance & Night Show">
               <div class="gallery-slot__guide" aria-hidden="true"></div>
-              <div class="gallery-slot__placeholder">
-                <span class="gallery-slot__cam" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2v11ZM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </span>
-                <span class="gallery-slot__index">Archival Slot 05</span>
-                <span class="gallery-slot__hint">Ready for verified event photograph</span>
-              </div>
-              <div class="gallery-slot__caption">
-                <span>Mr. &amp; Ms. PSABE Cultural Night</span>
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M7 17L17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-            </article>
+              <div class="gallery-slot__caption">ABE Fiesta Fire Dance &amp; Night Show</div>
+            </button>
           </div>
         </div>
-
       </div>
     </section>
   </main>
 
-  <!-- =========================================================
-       6. CEREMONIAL DEEP BURGUNDY FOOTER
-       ========================================================= -->
+  <!-- 9. CEREMONIAL DEEP BURGUNDY FOOTER -->
   <footer class="site-footer on-dark" id="footer">
     <div class="pillar-ribbon" aria-hidden="true">
       <span class="pillar-ribbon__seg--green"></span>
@@ -936,16 +750,15 @@
           />
           <div>
             <p class="site-footer__title">ABECON 2027</p>
-            <p class="site-footer__subtitle">30th PSABE-PPG Mindanao Wide Convention</p>
+            <p class="site-footer__subtitle">30th PSABE-PPG Mindanao-Wide Convention</p>
             <p class="site-footer__host">Hosted by the University of Southern Mindanao</p>
           </div>
         </div>
 
         <nav class="site-footer__links" aria-label="Footer navigation">
           <a class="site-footer__link" href="#tribute" data-route="tribute">Tribute &amp; Sponsors</a>
-          <a class="site-footer__link" href="#leaderboard" data-route="leaderboard">Live Leaderboard</a>
-          <a class="site-footer__link" href="#register" data-route="register">Register</a>
-          <a class="site-footer__link" href="#login" data-route="login">Log in</a>
+          <a class="site-footer__link" href="#leaderboard" data-route="leaderboard">Leaderboard</a>
+          <a class="site-footer__link" href="#privacy" data-route="privacy">Privacy Policy</a>
         </nav>
       </div>
 
@@ -953,14 +766,14 @@
 
       <div class="site-footer__bottom">
         <p class="site-footer__copy">
-          &copy; 2027 ABECON &middot; 30th PSABE-PPG Mindanao Wide Convention. All rights reserved.
+          &copy; 2027 ABECON &middot; 30th PSABE-PPG Mindanao-Wide Convention.
         </p>
-        <p class="site-footer__meta">January 27–31, 2027 &nbsp;&middot;&nbsp; USM Kabacan, Cotabato</p>
+        <p class="site-footer__meta">January 27–31, 2027 &middot; USM Kabacan, Cotabato</p>
       </div>
     </div>
   </footer>
 
-  <!-- Lightbox for populated past-convention photos -->
+  <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" aria-hidden="true">
     <div class="lightbox__panel">
       <img class="lightbox__img" id="lightbox-img" src="" alt="" />
@@ -975,36 +788,10 @@
     </div>
   </div>
 
-  <!-- Accessible Motion Mode Toggle (Full / Reduced Motion) -->
-  <button
-    class="motion-toggle"
-    id="motion-toggle"
-    type="button"
-    aria-pressed="false"
-    title="Toggle reduced motion mode"
-  >
-    <span class="motion-toggle__dot" aria-hidden="true"></span>
-    <span id="motion-toggle-label">Motion: On</span>
-  </button>
+  <!-- Subtle Preview Notice Pill -->
+  <div class="preview-toast" id="preview-toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
-  <!-- Accessible Prototype Destination Toast -->
-  <div class="proto-toast" id="proto-toast" role="status" aria-live="polite" aria-atomic="true">
-    <div>
-      <p class="proto-toast__kicker" id="proto-toast-kicker">Homepage Prototype</p>
-      <p class="proto-toast__msg" id="proto-toast-msg"></p>
-    </div>
-    <button class="proto-toast__close" id="proto-toast-close" type="button" aria-label="Dismiss notification">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
-    </button>
-  </div>
-
-  <!-- GSAP 3 + ScrollTrigger (CDN with automatic graceful native fallback in js/motion.js) -->
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
-
-  <!-- ABECON 2027 Application Scripts -->
+  <!-- ABECON 2027 Scripts -->
   <script src="js/config.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/motion.js" defer></script>

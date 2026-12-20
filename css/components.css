@@ -1,9 +1,9 @@
 /* ==========================================================================
    ABECON 2027 — Reusable UI Components
-   Navigation, Mobile Drawer, Buttons, Badges, Pillar Ribbon, Footer, Toast
+   Pillar Ribbon, Buttons, Sticky Header + Scroll Progress, Mobile Drawer, Footer, Toast
    ========================================================================== */
 
-/* --- 4-Pillar Signature Architectural Stripe --- */
+/* 4-Pillar Brand Stripe */
 .pillar-ribbon {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -18,78 +18,12 @@
 .pillar-ribbon__seg--blue    { background: var(--color-brand-blue-bright); }
 .pillar-ribbon__seg--crimson { background: var(--color-brand-crimson-bright); }
 
-/* --- Eyebrow Badges --- */
-.eyebrow-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  line-height: 1.4;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.eyebrow-badge--green {
-  background: var(--color-brand-primary-tint);
-  color: var(--color-brand-primary);
-}
-
-.eyebrow-badge--crimson {
-  background: var(--color-brand-crimson-tint);
-  color: var(--color-brand-crimson);
-}
-
-.eyebrow-badge--gold-dark {
-  background: rgba(245, 183, 36, 0.16);
-  color: var(--color-brand-gold);
-}
-
-.eyebrow-badge--venue {
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--color-brand-primary);
-  border: 1px solid var(--color-border-default);
-  box-shadow: var(--shadow-card-soft);
-  backdrop-filter: blur(8px);
-}
-
-.eyebrow-badge__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  flex-shrink: 0;
-}
-
-.eyebrow-badge__dot--pulse {
-  position: relative;
-}
-
-.eyebrow-badge__dot--pulse::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  background: currentColor;
-  opacity: 0.35;
-  animation: livePulse 2s var(--ease-editorial) infinite;
-}
-
-@keyframes livePulse {
-  0%, 100% { transform: scale(0.8); opacity: 0.45; }
-  50% { transform: scale(1.65); opacity: 0; }
-}
-
-/* --- Buttons (Pill Interactive System) --- */
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 9px;
+  gap: 8px;
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 15px;
@@ -102,7 +36,6 @@
   transition:
     background-color var(--dur-med) var(--ease-editorial),
     border-color var(--dur-med) var(--ease-editorial),
-    color var(--dur-med) var(--ease-editorial),
     box-shadow var(--dur-med) var(--ease-editorial),
     transform var(--dur-med) var(--ease-editorial);
 }
@@ -115,30 +48,35 @@
 
 .btn--lg {
   min-height: 52px;
-  padding: 14px 26px;
+  padding: 14px 28px;
   font-size: 15px;
-}
-
-.btn__icon {
-  width: 17px;
-  height: 17px;
-  flex-shrink: 0;
-  transition: transform var(--dur-med) var(--ease-editorial);
-}
-
-.btn:hover .btn__icon--right {
-  transform: translateX(4px);
-}
-
-.btn:hover .btn__icon--up-right {
-  transform: translate(3px, -3px);
 }
 
 .btn:active {
   transform: translateY(0) scale(0.985);
 }
 
-/* Primary: Agricultural Green */
+.btn__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  transition: transform var(--dur-med) var(--ease-editorial);
+}
+
+.btn--md .btn__icon {
+  width: 15px;
+  height: 15px;
+}
+
+.btn:hover .btn__icon--right {
+  transform: translateX(3px);
+}
+
+.event-feature:hover .btn__icon--up-right,
+.qa-card:hover .btn__icon--up-right {
+  transform: translate(2px, -2px);
+}
+
 .btn--primary {
   background: var(--color-brand-primary);
   color: var(--color-text-inverse);
@@ -151,7 +89,6 @@
   transform: translateY(-2px);
 }
 
-/* Secondary: Warm Surface */
 .btn--secondary {
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
@@ -162,24 +99,12 @@
 .btn--secondary:hover {
   background: var(--color-bg-subtle);
   border-color: #CFC6B2;
-  box-shadow: var(--shadow-card-soft);
   transform: translateY(-2px);
 }
 
-/* Gold: High-Contrast Countdown CTA */
-.btn--gold {
-  background: var(--color-brand-gold);
-  color: var(--color-text-primary);
-  box-shadow: 0 10px 26px rgba(245, 183, 36, 0.22);
-}
-
-.btn--gold:hover {
-  background: var(--color-brand-gold-hover);
-  box-shadow: 0 16px 34px rgba(245, 183, 36, 0.34);
-  transform: translateY(-2px);
-}
-
-/* --- Sticky Header / Navigation Bar --- */
+/* ==========================================================================
+   HEADER & MOBILE DRAWER
+   ========================================================================== */
 .site-header {
   position: fixed;
   top: 0;
@@ -189,7 +114,7 @@
   height: var(--nav-height-hero);
   display: flex;
   align-items: center;
-  background: rgba(250, 248, 243, 0.42);
+  background: rgba(250, 248, 243, 0.44);
   border-bottom: 1px solid transparent;
   transition:
     height var(--dur-med) var(--ease-editorial),
@@ -201,11 +126,36 @@
 
 .site-header.is-scrolled {
   height: var(--nav-height-sticky);
-  background: rgba(250, 248, 243, 0.92);
+  background: rgba(250, 248, 243, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border-bottom-color: var(--color-border-default);
   box-shadow: var(--shadow-sticky-nav);
+}
+
+.site-header__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    var(--color-brand-primary) 0%,
+    var(--color-brand-gold) 36%,
+    var(--color-brand-blue-bright) 68%,
+    var(--color-brand-crimson-bright) 100%
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+  will-change: transform;
+}
+
+.site-header.is-scrolled .site-header__progress {
+  opacity: 1;
 }
 
 .site-header__inner {
@@ -226,17 +176,12 @@
   width: 44px;
   height: 44px;
   object-fit: contain;
-  transition: transform var(--dur-med) var(--ease-editorial);
-}
-
-.brand-lockup:hover .brand-lockup__logo {
-  transform: rotate(-4deg) scale(1.04);
 }
 
 .brand-lockup__text {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .brand-lockup__name {
@@ -248,13 +193,9 @@
 }
 
 .brand-lockup__sub {
-  font-family: var(--font-mono);
-  font-size: 9.5px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
+  font-size: 11.5px;
+  font-weight: 600;
   color: var(--color-brand-primary);
-  text-transform: uppercase;
-  margin-top: 2px;
 }
 
 .site-nav {
@@ -264,45 +205,23 @@
 }
 
 .site-nav__link {
-  position: relative;
   padding: 8px 13px;
   border-radius: var(--radius-pill);
-  font-size: 14px;
+  font-size: 14.5px;
   font-weight: 500;
   color: var(--color-text-secondary);
   transition: color var(--dur-fast) ease, background-color var(--dur-fast) ease;
 }
 
-.site-nav__link::after {
-  content: '';
-  position: absolute;
-  left: 14px;
-  right: 14px;
-  bottom: 4px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--color-brand-primary);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform var(--dur-med) var(--ease-editorial);
-}
-
 .site-nav__link:hover {
   color: var(--color-text-primary);
-}
-
-.site-nav__link:hover::after {
-  transform: scaleX(1);
+  background: rgba(23, 26, 23, 0.04);
 }
 
 .site-nav__link.is-active {
   background: var(--color-brand-primary-tint);
   color: var(--color-brand-primary);
   font-weight: 600;
-}
-
-.site-nav__link.is-active::after {
-  display: none;
 }
 
 .site-header__actions {
@@ -323,15 +242,8 @@
   background: var(--color-bg-surface);
   color: var(--color-text-primary);
   cursor: pointer;
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease;
 }
 
-.menu-toggle:hover {
-  background: var(--color-bg-subtle);
-  border-color: #CFC6B2;
-}
-
-/* --- Accessible Mobile Navigation Drawer --- */
 .drawer-backdrop {
   position: fixed;
   inset: 0;
@@ -340,12 +252,14 @@
   backdrop-filter: blur(4px);
   opacity: 0;
   visibility: hidden;
+  pointer-events: none;
   transition: opacity var(--dur-med) var(--ease-editorial), visibility var(--dur-med);
 }
 
 .drawer-backdrop.is-open {
   opacity: 1;
   visibility: visible;
+  pointer-events: auto;
 }
 
 .mobile-drawer {
@@ -404,7 +318,6 @@
 .mobile-drawer__link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   min-height: 48px;
   padding: 12px 16px;
   border-radius: var(--radius-md);
@@ -413,12 +326,6 @@
   font-weight: 600;
   font-size: 15px;
   color: var(--color-text-primary);
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, transform var(--dur-fast) ease;
-}
-
-.mobile-drawer__link:hover {
-  background: var(--color-bg-subtle);
-  transform: translateX(3px);
 }
 
 .mobile-drawer__link.is-active {
@@ -439,14 +346,16 @@
   width: 100%;
 }
 
-/* --- Ceremonial Deep Burgundy Footer --- */
+/* ==========================================================================
+   CEREMONIAL DEEP BURGUNDY FOOTER
+   ========================================================================== */
 .site-footer {
   background: var(--color-bg-dark-burgundy);
   color: var(--color-text-inverse);
 }
 
 .site-footer__body {
-  padding-block: 44px 34px;
+  padding-block: 44px 36px;
 }
 
 .site-footer__main {
@@ -481,14 +390,14 @@
 
 .site-footer__subtitle {
   margin: 3px 0 0;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   color: var(--color-brand-gold);
 }
 
 .site-footer__host {
   margin: 2px 0 0;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--color-text-inverse-muted);
 }
 
@@ -503,8 +412,6 @@
   font-size: 14px;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.9);
-  position: relative;
-  padding-block: 4px;
   transition: color var(--dur-fast) ease;
 }
 
@@ -528,123 +435,50 @@
 
 .site-footer__copy {
   margin: 0;
-  font-size: 13px;
+  font-size: 13.5px;
   color: var(--color-text-inverse-muted);
 }
 
 .site-footer__meta {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 600;
   color: var(--color-brand-gold);
 }
 
-/* --- Accessible Motion Mode Pill (Full / Reduced Motion Toggle) --- */
-.motion-toggle {
-  position: fixed;
-  right: 20px;
-  bottom: 20px;
-  z-index: 1400;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--color-border-default);
-  background: rgba(250, 248, 243, 0.94);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow-card-soft);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-primary);
-  cursor: pointer;
-  transition: transform var(--dur-fast) ease, border-color var(--dur-fast) ease, box-shadow var(--dur-fast) ease;
-}
-
-.motion-toggle:hover {
-  transform: translateY(-2px);
-  border-color: var(--color-brand-primary);
-  box-shadow: var(--shadow-card-hover);
-}
-
-.motion-toggle__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--color-brand-primary);
-}
-
-.motion-toggle[aria-pressed="true"] .motion-toggle__dot {
-  background: var(--color-text-muted);
-}
-
-/* --- Prototype Route Feedback Toast --- */
-.proto-toast {
+/* ==========================================================================
+   SUBTLE ROUTE PREVIEW PILL NOTICE
+   ========================================================================== */
+.preview-toast {
   position: fixed;
   left: 50%;
   bottom: 24px;
-  z-index: 1500;
+  z-index: 1700;
   transform: translate(-50%, 120%);
-  width: min(520px, calc(100vw - 32px));
-  padding: 16px 20px;
-  border-radius: var(--radius-lg);
+  max-width: calc(100vw - 32px);
+  padding: 12px 20px;
+  border-radius: var(--radius-pill);
   background: var(--color-bg-dark-forest);
   color: var(--color-text-inverse);
-  border: 1px solid rgba(245, 183, 36, 0.35);
-  box-shadow: 0 24px 48px rgba(10, 46, 22, 0.35);
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
+  border: 1px solid rgba(245, 183, 36, 0.45);
+  box-shadow: 0 16px 36px rgba(10, 46, 22, 0.35);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
   opacity: 0;
   visibility: hidden;
-  transition: transform 320ms var(--ease-editorial), opacity 260ms ease, visibility 260ms;
+  transition: transform 280ms var(--ease-editorial), opacity 220ms ease, visibility 220ms;
 }
 
-.proto-toast.is-visible {
+.preview-toast.is-visible {
   transform: translate(-50%, 0);
   opacity: 1;
   visibility: visible;
 }
 
-.proto-toast__kicker {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-brand-gold);
-  margin: 0 0 4px;
-}
-
-.proto-toast__msg {
-  margin: 0;
-  font-size: 13.5px;
-  line-height: 1.5;
-  color: var(--color-text-inverse-muted);
-}
-
-.proto-toast__close {
-  background: rgba(255, 255, 255, 0.1);
-  border: 0;
-  color: #fff;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-/* --- Responsive Header & Footer Breakpoints --- */
+/* ==========================================================================
+   RESPONSIVE HEADER & FOOTER BREAKPOINTS
+   ========================================================================== */
 @media (max-width: 1120px) {
   .site-nav {
     display: none;
@@ -655,11 +489,15 @@
   }
 }
 
-@media (max-width: 640px) {
-  .site-header {
-    height: 64px;
+@media (max-width: 767px) {
+  .site-header__login,
+  .site-header__register {
+    display: none;
   }
+}
 
+@media (max-width: 640px) {
+  .site-header,
   .site-header.is-scrolled {
     height: 64px;
   }
@@ -669,18 +507,7 @@
     height: 38px;
   }
 
-  .brand-lockup__sub,
-  .site-header__login {
-    display: none;
-  }
-
-  .site-header__actions .btn--md {
-    min-height: 40px;
-    padding: 8px 16px;
-    font-size: 13.5px;
-  }
-
-  .site-header__actions .btn__icon {
+  .brand-lockup__sub {
     display: none;
   }
 
