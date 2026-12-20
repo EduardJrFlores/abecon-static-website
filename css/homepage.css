@@ -12,11 +12,11 @@
   height: 100vh;
   height: 100dvh;
   min-height: 600px;
-  padding-top: var(--nav-height-hero);
-  padding-bottom: clamp(130px, 22vh, 220px);
+  padding-top: calc(var(--nav-height-hero) + clamp(48px, 8.8vh, 86px));
+  padding-bottom: clamp(100px, 16vh, 170px);
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   overflow: hidden;
   background:
@@ -80,15 +80,15 @@
 }
 
 .hero__lockup {
-  width: clamp(200px, min(22vw, 32vh), 310px);
+  width: clamp(210px, min(23vw, 33vh), 315px);
   height: auto;
   margin-bottom: clamp(8px, 1.2vh, 14px);
 }
 
 .hero__wordmark {
-  width: clamp(280px, min(38vw, 58vh), 540px);
+  width: clamp(305px, min(44vw, 58vh), 600px);
   height: auto;
-  margin-bottom: clamp(16px, 2.6vh, 30px);
+  margin-bottom: clamp(14px, 2vh, 24px);
   filter: drop-shadow(0 8px 22px rgba(23, 26, 23, 0.06));
 }
 
