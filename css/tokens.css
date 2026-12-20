@@ -12,6 +12,7 @@
   --abe-neutral-stone: #52504A;
   --abe-neutral-slate: #6E6B63;
   --abe-neutral-charcoal: #171A17;
+  --abe-neutral-obsidian: #141210;
 
   /* --- Primitives: 4 Official ABECON Brand Pillars --- */
   --abe-green-50: #EDF8EF;
@@ -35,6 +36,7 @@
   --color-bg-subtle: var(--abe-neutral-cream);
   --color-bg-dark-forest: var(--abe-green-900);
   --color-bg-dark-burgundy: var(--abe-crimson-900);
+  --color-bg-obsidian: var(--abe-neutral-obsidian);
 
   --color-text-primary: var(--abe-neutral-charcoal);
   --color-text-secondary: var(--abe-neutral-stone);

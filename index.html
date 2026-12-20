@@ -20,9 +20,9 @@
   />
 
   <!-- Modular ABECON 2027 Stylesheets -->
-  <link rel="stylesheet" href="css/tokens.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/homepage.css" />
+  <link rel="stylesheet" href="css/tokens.css?v=16" />
+  <link rel="stylesheet" href="css/components.css?v=16" />
+  <link rel="stylesheet" href="css/homepage.css?v=16" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -280,22 +280,6 @@
               loading="lazy"
             />
             <img
-              class="about__stage-crop about__stage-crop--rice"
-              data-about-rice
-              src="assets/img/rice.png"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-            />
-            <img
-              class="about__stage-crop about__stage-crop--cacao"
-              data-about-cacao
-              src="assets/img/cacao.png"
-              alt=""
-              aria-hidden="true"
-              loading="lazy"
-            />
-            <img
               class="about__stage-crest"
               src="assets/img/abecon-round-logo.png"
               alt="ABECON 2027 official round emblem"
@@ -400,19 +384,13 @@
             </span>
           </div>
 
-          <div class="event-feature__medallion">
-            <div class="event-feature__ring">
-              <img
-                class="event-feature__icon"
-                src="assets/img/events/mr-ms-psabe.png"
-                alt="Mr. and Ms. PSABE-PPG crown and tiara emblem"
-                width="136"
-                height="92"
-                loading="lazy"
-              />
-            </div>
-            <span class="event-feature__tag">Coronation &amp; Cultural Night</span>
-          </div>
+          <img
+            class="event-feature__emblem"
+            src="assets/img/events/mr-ms-psabe.png"
+            alt=""
+            aria-hidden="true"
+            loading="lazy"
+          />
         </a>
 
         <!-- 6 Official Event Track Cards -->
@@ -728,64 +706,104 @@
         </div>
       </div>
     </section>
+
+    <!-- 8.5. STICKY SCROLL FINALE — CREAM TO LUSH EMERALD TO DEEP FOREST GREEN -->
+    <section class="finale-scene" id="finale" aria-labelledby="finale-heading">
+      <div class="finale-stage">
+        <!-- Z0: Seamless Botanical Color Layers (Gallery Cream -> Mindanao Emerald -> Deep Forest Green) -->
+        <div class="finale-bg finale-bg--cream" aria-hidden="true"></div>
+        <div class="finale-bg finale-bg--emerald" data-finale-emerald aria-hidden="true"></div>
+        <div class="finale-bg finale-bg--forest" data-finale-forest aria-hidden="true"></div>
+
+        <!-- Z1: Rising Sunlit Canopy Light Orb -->
+        <div class="finale-sun" data-finale-sun aria-hidden="true"></div>
+
+        <!-- Z2: Descending Deep Forest Green Wash (seamless match with footer) -->
+        <div class="finale-dusk" data-finale-dusk aria-hidden="true"></div>
+
+        <!-- Z3: Subtle Editorial Film Grain -->
+        <div class="finale-grain" data-finale-grain aria-hidden="true"></div>
+
+        <!-- Z4: Optical Rack-Focus Scrubbed Typography -->
+        <div class="container finale-copy">
+          <h2 class="finale-headline" id="finale-heading">
+            <span class="finale-lead" data-finale-lead>The countdown is on!</span>
+            <span class="finale-key" data-finale-key>Be part of ABECON 2027.</span>
+          </h2>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- 9. CEREMONIAL DEEP BURGUNDY FOOTER -->
-  <footer class="site-footer on-dark" id="footer">
+  <!-- 9. MINIMAL ABECON 2027 CLOSING INVITATION & HAIRLINE FOOTER BAR -->
+  <footer class="site-footer site-footer--closing on-dark" id="footer">
+    <div class="container site-footer__closing-body">
+      <!-- Centered Ceremonial Convention Invitation -->
+      <div class="site-footer__invite">
+        <div class="site-footer__crest" aria-hidden="true">
+          <span class="site-footer__rule"></span>
+          <img
+            class="site-footer__seal"
+            src="assets/img/abecon-round-logo.png"
+            alt="ABECON 2027 official seal"
+            width="72"
+            height="72"
+            loading="lazy"
+          />
+          <span class="site-footer__rule"></span>
+        </div>
+
+        <p class="site-footer__kicker">30th PSABE-PPG Mindanao-Wide Convention</p>
+        <h2 class="site-footer__invite-title">Claim Your Place at ABECON 2027</h2>
+
+        <div class="site-footer__invite-actions">
+          <a class="btn btn--ivory btn--lg" href="#register" data-route="register">
+            <span>Register as a Delegate</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Minimal Single-Row Footer Bar -->
+      <div class="site-footer__dock">
+        <div class="site-footer__dock-brand">
+          <strong>ABECON 2027</strong>
+          <span>Hosted by USM</span>
+        </div>
+
+        <nav class="site-footer__dock-nav" aria-label="Footer navigation">
+          <a class="site-footer__link" href="#edutour" data-route="edutour">EduTour</a>
+          <a class="site-footer__link" href="#pageant" data-route="pageant">Pageant</a>
+          <a class="site-footer__link" href="#merchandise" data-route="merchandise">Merchandise</a>
+          <a class="site-footer__link" href="#leaderboard" data-route="leaderboard">Leaderboard</a>
+          <a class="site-footer__link" href="#tribute" data-route="tribute">Tribute &amp; Sponsors</a>
+          <a class="site-footer__link" href="#login" data-route="login">Log in</a>
+        </nav>
+
+        <p class="site-footer__dock-copy">&copy; 2027 PSABE-PPG</p>
+      </div>
+    </div>
+
     <div class="pillar-ribbon" aria-hidden="true">
       <span class="pillar-ribbon__seg--green"></span>
       <span class="pillar-ribbon__seg--gold"></span>
       <span class="pillar-ribbon__seg--blue"></span>
       <span class="pillar-ribbon__seg--crimson"></span>
     </div>
-
-    <div class="container site-footer__body">
-      <div class="site-footer__main">
-        <div class="site-footer__identity">
-          <img
-            class="site-footer__logo"
-            src="assets/img/abecon-round-logo.png"
-            alt="ABECON 2027 logo"
-            width="56"
-            height="56"
-            loading="lazy"
-          />
-          <div>
-            <p class="site-footer__title">ABECON 2027</p>
-            <p class="site-footer__subtitle">30th PSABE-PPG Mindanao-Wide Convention</p>
-            <p class="site-footer__host">Hosted by the University of Southern Mindanao</p>
-          </div>
-        </div>
-
-        <nav class="site-footer__links" aria-label="Footer navigation">
-          <a class="site-footer__link" href="#tribute" data-route="tribute">Tribute &amp; Sponsors</a>
-          <a class="site-footer__link" href="#leaderboard" data-route="leaderboard">Leaderboard</a>
-          <a class="site-footer__link" href="#privacy" data-route="privacy">Privacy Policy</a>
-        </nav>
-      </div>
-
-      <div class="site-footer__divider" aria-hidden="true"></div>
-
-      <div class="site-footer__bottom">
-        <p class="site-footer__copy">
-          &copy; 2027 ABECON &middot; 30th PSABE-PPG Mindanao-Wide Convention.
-        </p>
-        <p class="site-footer__meta">January 27–31, 2027 &middot; USM Kabacan, Cotabato</p>
-      </div>
-    </div>
   </footer>
 
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo preview" aria-hidden="true">
     <div class="lightbox__panel">
-      <img class="lightbox__img" id="lightbox-img" src="" alt="" />
-      <div class="lightbox__bar">
-        <p class="lightbox__title" id="lightbox-title"></p>
-        <button class="drawer-close" id="lightbox-close" type="button" aria-label="Close photo preview">
+      <div class="lightbox__media">
+        <img class="lightbox__img" id="lightbox-img" src="" alt="" />
+        <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close photo preview">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
           </svg>
         </button>
+      </div>
+      <div class="lightbox__bar">
+        <p class="lightbox__title" id="lightbox-title"></p>
       </div>
     </div>
   </div>
@@ -812,6 +830,6 @@
   <!-- ABECON 2027 Scripts -->
   <script src="js/config.js" defer></script>
   <script src="js/main.js" defer></script>
-  <script src="js/motion.js" defer></script>
+  <script src="js/motion.js?v=9" defer></script>
 </body>
 </html>

@@ -78,13 +78,13 @@
 }
 
 .btn--primary {
-  background: var(--color-brand-primary);
+  background: var(--color-bg-dark-forest);
   color: var(--color-text-inverse);
   box-shadow: var(--shadow-card-soft);
 }
 
 .btn--primary:hover {
-  background: var(--color-brand-primary-hover);
+  background: #114221;
   box-shadow: var(--shadow-card-hover);
   transform: translateY(-2px);
 }
@@ -99,6 +99,43 @@
 .btn--secondary:hover {
   background: var(--color-bg-subtle);
   border-color: #CFC6B2;
+  transform: translateY(-2px);
+}
+
+.btn--gold {
+  background: var(--color-brand-gold);
+  color: var(--color-text-primary);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btn--gold:hover {
+  background: var(--color-brand-gold-hover);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn--ivory {
+  background: var(--abe-neutral-paper);
+  color: var(--color-bg-dark-forest);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.btn--ivory:hover {
+  background: #FFFFFF;
+  color: var(--color-bg-dark-forest);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.34);
+  transform: translateY(-2px);
+}
+
+.btn--outline-light {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--color-text-inverse);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.btn--outline-light:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
   transform: translateY(-2px);
 }
 

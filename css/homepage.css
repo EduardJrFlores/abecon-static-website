@@ -429,16 +429,15 @@
 
 .event-feature {
   position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.4fr) auto;
+  display: flex;
   align-items: center;
-  gap: 36px;
+  min-height: 276px;
   padding: clamp(28px, 4vw, 44px);
   margin-bottom: 24px;
   border-radius: var(--radius-xl);
   overflow: hidden;
   background:
-    radial-gradient(60% 100% at 88% 50%, rgba(245, 183, 36, 0.18) 0%, rgba(66, 10, 12, 0) 70%),
+    radial-gradient(60% 100% at 88% 50%, rgba(245, 183, 36, 0.16) 0%, rgba(66, 10, 12, 0) 70%),
     var(--color-bg-dark-burgundy);
   border: 1.5px solid rgba(245, 183, 36, 0.28);
   box-shadow: var(--shadow-card-soft);
@@ -535,47 +534,23 @@
   background: var(--color-brand-gold-hover);
 }
 
-.event-feature__medallion {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  padding-inline: 12px;
-}
-
-.event-feature__ring {
-  width: 168px;
-  height: 168px;
-  padding: 20px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(245, 183, 36, 0.48);
-  background: radial-gradient(circle, rgba(245, 183, 36, 0.16) 0%, rgba(255, 255, 255, 0.04) 72%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: inset 0 0 36px rgba(245, 183, 36, 0.16), 0 14px 32px rgba(0, 0, 0, 0.24);
-  transition: transform 320ms var(--ease-editorial), border-color 260ms ease;
-}
-
-.event-feature:hover .event-feature__ring {
-  transform: scale(1.04);
-  border-color: var(--color-brand-gold);
-}
-
-.event-feature__icon {
-  width: 100%;
+.event-feature__emblem {
+  position: absolute;
+  right: -18px;
+  bottom: -36px;
+  z-index: 1;
+  width: clamp(270px, 32%, 390px);
   height: auto;
-  max-height: 112px;
   object-fit: contain;
-  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.34));
+  opacity: 0.66;
+  pointer-events: none;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+  transition: transform 360ms var(--ease-editorial), opacity 280ms ease;
 }
 
-.event-feature__tag {
-  font-size: 12.5px;
-  font-weight: 600;
-  color: var(--color-brand-gold);
+.event-feature:hover .event-feature__emblem {
+  transform: translate3d(-4px, -4px, 0) scale(1.035);
+  opacity: 0.8;
 }
 
 .events-grid {
@@ -1169,6 +1144,7 @@
 }
 
 .lightbox__panel {
+  position: relative;
   max-width: min(960px, 94vw);
   max-height: 90vh;
   background: var(--color-bg-surface);
@@ -1177,16 +1153,56 @@
   box-shadow: 0 32px 64px rgba(0, 0, 0, 0.4);
 }
 
+.lightbox__media {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  background: #0C1A11;
+}
+
 .lightbox__img {
+  display: block;
   max-height: 75vh;
+  max-width: 100%;
   width: auto;
   object-fit: contain;
+}
+
+.lightbox__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(10, 46, 22, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+  transition: background-color 200ms ease, transform 200ms var(--ease-editorial), border-color 200ms ease;
+}
+
+.lightbox__close:hover {
+  background: var(--color-bg-dark-forest);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: scale(1.06);
+}
+
+.lightbox__close:active {
+  transform: scale(0.96);
 }
 
 .lightbox__bar {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: 16px 20px;
   gap: 16px;
 }
@@ -1209,6 +1225,371 @@
   }
 }
 
+/* ==========================================================================
+   8.5. STICKY SCROLL-RUNWAY FINALE (DAWN -> HARVEST GOLD -> BURGUNDY FOOTER)
+   ========================================================================== */
+.gallery-section {
+  border-bottom: 0;
+}
+
+.finale-scene {
+  position: relative;
+  height: 260svh;
+  background: var(--color-bg-subtle);
+  isolation: isolate;
+}
+
+.finale-stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
+  overflow: clip;
+  display: grid;
+  place-items: center;
+  contain: layout paint;
+}
+
+.finale-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.finale-bg--cream {
+  background: var(--color-bg-subtle);
+}
+
+.finale-bg--emerald {
+  background:
+    radial-gradient(80% 70% at 50% 62%, #249641 0%, #166B2B 56%, #0D4B1F 100%);
+  opacity: 0;
+}
+
+.finale-bg--forest {
+  background: var(--color-bg-dark-forest);
+  opacity: 0;
+}
+
+/* Rising Sunlit Canopy Light Orb — closest-side Gaussian falloff (zero circular clip edge) */
+.finale-sun {
+  position: absolute;
+  left: 50%;
+  top: 54%;
+  width: max(125vw, 125vh);
+  aspect-ratio: 1 / 1;
+  z-index: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    closest-side,
+    rgba(164, 236, 178, 0.72) 0%,
+    rgba(56, 178, 86, 0.56) 24%,
+    rgba(28, 128, 54, 0.3) 48%,
+    rgba(22, 107, 43, 0.11) 70%,
+    rgba(22, 107, 43, 0.03) 85%,
+    rgba(22, 107, 43, 0) 100%
+  );
+  transform: translate3d(-50%, 38%, 0) scale(0.45);
+  opacity: 0.72;
+}
+
+/* Atmospheric Curved Deep Forest Canopy Dome — organic radial descent (zero edge clipping) */
+.finale-dusk {
+  position: absolute;
+  left: 50%;
+  top: -155%;
+  width: 240vw;
+  height: 240%;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    ellipse 48% 46% at 50% 46%,
+    #0A2E16 0%,
+    #0A2E16 40%,
+    rgba(10, 46, 22, 0.85) 54%,
+    rgba(10, 46, 22, 0.45) 70%,
+    rgba(10, 46, 22, 0.14) 84%,
+    rgba(10, 46, 22, 0.03) 93%,
+    rgba(10, 46, 22, 0) 100%
+  );
+  transform: translate3d(-50%, -48%, 0) scale(0.92);
+  opacity: 0;
+}
+
+/* Subtle Editorial Film Grain over Emerald Flood (eliminates gradient banding) */
+.finale-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+.finale-copy {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-inline: 24px;
+}
+
+.finale-headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(8px, 1.5vh, 18px);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(34px, 5.8vw, 80px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.finale-lead,
+.finale-key {
+  display: block;
+  will-change: transform, opacity, filter;
+  text-wrap: balance;
+}
+
+.finale-lead {
+  color: var(--color-text-primary);
+  transition: color 240ms ease;
+}
+
+.finale-lead.is-light {
+  color: #FAF8F3;
+}
+
+.finale-key {
+  color: #FAF8F3;
+  opacity: 0;
+  filter: blur(14px);
+  transform: translate3d(0, 18px, 0) scale(1.06);
+}
+
+/* Minimal ABECON 2027 Closing Invitation + Hairline Footer Bar (Seamless Deep Forest Green) */
+.site-footer--closing {
+  position: relative;
+  min-height: calc(100svh - 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: clip;
+  background: var(--color-bg-dark-forest);
+  margin-top: -2px;
+}
+
+.site-footer__closing-body {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-block: clamp(56px, 9vh, 96px) 32px;
+  gap: 44px;
+}
+
+.site-footer__invite {
+  margin-block: auto;
+  max-width: 820px;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 18px;
+}
+
+.site-footer__crest {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: min(360px, 80vw);
+  margin-bottom: 4px;
+}
+
+.site-footer__rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(142, 224, 162, 0), rgba(142, 224, 162, 0.45), rgba(142, 224, 162, 0));
+}
+
+.site-footer__seal {
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  flex-shrink: 0;
+  filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.28));
+}
+
+.site-footer__kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #8EE0A2;
+}
+
+.site-footer__invite-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(36px, 5vw, 66px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--color-text-inverse);
+  text-wrap: balance;
+}
+
+.site-footer__invite-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+/* Minimal Hairline Footer Bar */
+.site-footer__dock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.site-footer__dock-brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.site-footer__dock-brand strong {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-text-inverse);
+}
+
+.site-footer__dock-brand span {
+  color: #8EE0A2;
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.site-footer__dock-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.site-footer__dock-copy {
+  margin: 0;
+  font-size: 12.5px;
+  color: var(--color-text-inverse-muted);
+}
+
+/* Reduced Motion Static Fallback: Seamless Deep Forest Green Transition */
+:root[data-motion="reduced"] .finale-scene {
+  height: auto;
+  min-height: 260px;
+  background: var(--color-bg-dark-forest);
+}
+
+:root[data-motion="reduced"] .finale-stage {
+  position: relative;
+  height: auto;
+  padding-block: 72px 16px;
+}
+
+:root[data-motion="reduced"] .finale-bg--forest { opacity: 1; }
+:root[data-motion="reduced"] .finale-sun { opacity: 0; }
+:root[data-motion="reduced"] .finale-grain { opacity: 0; }
+:root[data-motion="reduced"] .finale-dusk { display: none; }
+:root[data-motion="reduced"] .finale-lead { color: rgba(250, 248, 243, 0.72); font-size: clamp(22px, 3vw, 34px); filter: none; }
+:root[data-motion="reduced"] .finale-key { color: #FAF8F3; opacity: 1; transform: none; filter: none; }
+
+/* Desktop Typography Scale (>= 1100px) — Scoped to Section 8.5 (#finale) & Footer (#footer) onwards */
+@media (min-width: 1100px) {
+  .finale-headline {
+    font-size: clamp(56px, 6.4vw, 112px);
+  }
+
+  .site-footer__kicker {
+    font-size: 13px;
+  }
+
+  .site-footer__invite-title {
+    font-size: clamp(48px, 5.4vw, 82px);
+  }
+
+  .site-footer__invite-actions .btn--lg {
+    min-height: 56px;
+    padding: 15px 32px;
+    font-size: 16.5px;
+  }
+
+  .site-footer__dock-brand strong {
+    font-size: 16.5px;
+  }
+
+  .site-footer__dock-brand span,
+  .site-footer__dock-copy {
+    font-size: 14px;
+  }
+
+  .site-footer--closing .site-footer__link {
+    font-size: 15px;
+  }
+}
+
+.site-footer--closing .site-footer__link:hover {
+  color: #8EE0A2;
+}
+
+@media (max-width: 900px) {
+  .site-footer--closing {
+    min-height: auto;
+  }
+
+  .site-footer__dock {
+    flex-direction: column;
+    text-align: center;
+    padding-top: 22px;
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-footer__invite-actions,
+  .site-footer__invite-actions .btn {
+    width: 100%;
+  }
+
+  .site-footer__dock-nav {
+    gap: 12px 18px;
+  }
+}
+
 @media (max-width: 1024px) {
   .countdown__inner {
     grid-template-columns: 1fr;
@@ -1226,20 +1607,11 @@
     grid-template-columns: 1fr;
   }
 
-  .event-feature {
-    grid-template-columns: 1fr;
-  }
-
-  .event-feature__medallion {
-    flex-direction: row;
-    justify-content: flex-start;
-    padding-inline: 0;
-  }
-
-  .event-feature__ring {
-    width: 108px;
-    height: 108px;
-    padding: 14px;
+  .event-feature__emblem {
+    width: 240px;
+    right: -28px;
+    bottom: -48px;
+    opacity: 0.34;
   }
 
   .events-grid,

@@ -416,6 +416,134 @@
       obs.observe(el);
     });
   }
+  /* -----------------------------------------------------------------------
+     5. STICKY SCROLL-RUNWAY FINALE (CREAM -> LUSH EMERALD -> DEEP FOREST)
+        Mirrors tasteskill.dev's optical rack-focus blur transitions:
+        - Line 2 pulls from blur(8px) / scale(1.055) into razor-sharp focus
+        - Line 1 blurs out (0px -> 10px), shrinks slightly, and drifts upward
+        - Line 2 stays crisp and recenters before seamless #0A2E16 handoff
+     ----------------------------------------------------------------------- */
+  const finaleScene = document.getElementById('finale');
+
+  if (finaleScene) {
+    const fEmerald = finaleScene.querySelector('[data-finale-emerald]');
+    const fForest = finaleScene.querySelector('[data-finale-forest]');
+    const fSun = finaleScene.querySelector('[data-finale-sun]');
+    const fDusk = finaleScene.querySelector('[data-finale-dusk]');
+    const fGrain = finaleScene.querySelector('[data-finale-grain]');
+    const fLead = finaleScene.querySelector('[data-finale-lead]');
+    const fKey = finaleScene.querySelector('[data-finale-key]');
+
+    let fRaf = null;
+    let curF = 0;
+    let targetF = 0;
+
+    function clamp01(v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    function seg(p, start, end) {
+      return clamp01((p - start) / (end - start));
+    }
+
+    function easeOutCubic(x) {
+      return 1 - Math.pow(1 - x, 3);
+    }
+
+    function easeInOutSine(x) {
+      return -(Math.cos(Math.PI * x) - 1) / 2;
+    }
+
+    function sampleFinale() {
+      const rect = finaleScene.getBoundingClientRect();
+      const travel = Math.max(rect.height - window.innerHeight, 1);
+      targetF = clamp01(-rect.top / travel);
+    }
+
+    function renderFinale() {
+      curF += (targetF - curF) * 0.14;
+      const p = curF;
+
+      // Beat 1 (0.02 -> 0.36): Lush Mindanao Emerald flood
+      const dawn = easeInOutSine(seg(p, 0.02, 0.36));
+      // Beat 2 (0.14 -> 0.44): Line 2 "Be part of ABECON 2027." emerges from invisible blur(14px) to crisp focus
+      const keyFocus = easeOutCubic(seg(p, 0.14, 0.44));
+      // Beat 3 (0.48 -> 0.88): Organic curved Deep Forest (#0A2E16) dome descent & Line 1 blur-out exit
+      const dusk = easeInOutSine(seg(p, 0.48, 0.88));
+      const leadOut = easeOutCubic(seg(p, 0.50, 0.78));
+      const keyLift = easeInOutSine(seg(p, 0.56, 0.90));
+
+      if (fEmerald) {
+        fEmerald.style.opacity = dawn.toFixed(3);
+      }
+
+      if (fForest) {
+        // Gentle full-field crossfade so the curved dome seamlessly finishes into solid #0A2E16
+        fForest.style.opacity = easeInOutSine(seg(p, 0.54, 0.88)).toFixed(3);
+      }
+
+      if (fSun) {
+        const sunY = 38 - dawn * 58 + dusk * 32;
+        const sunScale = 0.45 + dawn * 2.4 - dusk * 1.95;
+        // Fade sun cleanly to 0 before handoff so zero seam appears between #finale and #footer
+        const sunOp = 0.72 + dawn * 0.28 - dusk * 1.08;
+        fSun.style.transform = `translate3d(-50%, ${sunY.toFixed(1)}%, 0) scale(${Math.max(0.4, sunScale).toFixed(3)})`;
+        fSun.style.opacity = Math.max(0, sunOp).toFixed(3);
+      }
+
+      if (fDusk) {
+        const duskY = -48 + dusk * 116;
+        const duskScale = 0.92 + dusk * 0.24;
+        const duskOp = Math.min(1, dusk * 1.65);
+        fDusk.style.transform = `translate3d(-50%, ${duskY.toFixed(1)}%, 0) scale(${duskScale.toFixed(3)})`;
+        fDusk.style.opacity = duskOp.toFixed(3);
+      }
+
+      if (fGrain) {
+        const grainOp = dawn * 0.16 * (1 - dusk);
+        fGrain.style.opacity = Math.max(0, grainOp).toFixed(3);
+      }
+
+      if (fLead) {
+        fLead.classList.toggle('is-light', p > 0.16);
+        const leadY = -leadOut * 24;
+        const leadScale = 1 - leadOut * 0.04;
+        const leadBlur = leadOut * 12;
+        const leadOp = 1 - leadOut;
+        fLead.style.transform = `translate3d(0, ${leadY.toFixed(1)}px, 0) scale(${leadScale.toFixed(3)})`;
+        fLead.style.filter = leadBlur > 0.15 ? `blur(${leadBlur.toFixed(2)}px)` : 'none';
+        fLead.style.opacity = leadOp.toFixed(3);
+      }
+
+      if (fKey) {
+        const keyY = (1 - keyFocus) * 18 - keyLift * 48;
+        const keyScale = 1.06 - keyFocus * 0.06;
+        const keyBlur = (1 - keyFocus) * 14;
+        const keyOp = keyFocus;
+        fKey.style.transform = `translate3d(0, ${keyY.toFixed(1)}px, 0) scale(${keyScale.toFixed(3)})`;
+        fKey.style.filter = keyBlur > 0.15 ? `blur(${keyBlur.toFixed(2)}px)` : 'none';
+        fKey.style.opacity = keyOp.toFixed(3);
+      }
+
+      if (Math.abs(targetF - curF) > 0.0008) {
+        fRaf = window.requestAnimationFrame(renderFinale);
+      } else {
+        fRaf = null;
+      }
+    }
+
+    function kickFinale() {
+      sampleFinale();
+      if (!fRaf) fRaf = window.requestAnimationFrame(renderFinale);
+    }
+
+    sampleFinale();
+    curF = targetF;
+    renderFinale();
+
+    window.addEventListener('scroll', kickFinale, { passive: true });
+    window.addEventListener('resize', kickFinale, { passive: true });
+  }
   } // end bootMotionEffects
 
   if (!isReduced) {
