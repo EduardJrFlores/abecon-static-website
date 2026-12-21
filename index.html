@@ -21,129 +21,15 @@
 
   <!-- Modular ABECON 2027 Stylesheets -->
   <link rel="stylesheet" href="css/tokens.css?v=18" />
-  <link rel="stylesheet" href="css/components.css?v=18" />
+  <link rel="stylesheet" href="css/components.css?v=19" />
   <link rel="stylesheet" href="css/homepage.css?v=18" />
+  <script src="js/components/site-header.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <!-- 1. STICKY HEADER -->
-  <header class="site-header" id="site-header">
-    <div class="container site-header__inner">
-      <a class="brand-lockup" href="#hero" data-scroll-top aria-label="ABECON 2027 Home">
-        <img
-          class="brand-lockup__logo"
-          src="assets/img/abecon-round-logo.png"
-          alt="ABECON 2027 seal"
-          width="44"
-          height="44"
-        />
-        <span class="brand-lockup__text">
-          <span class="brand-lockup__name">ABECON 2027</span>
-          <span class="brand-lockup__sub">30th PSABE-PPG</span>
-        </span>
-      </a>
-
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a class="site-nav__link is-active" href="#hero" data-scroll-top aria-current="page">Home</a>
-        <a class="site-nav__link" href="#edutour" data-route="edutour">EduTour</a>
-        <a class="site-nav__link" href="#pageant" data-route="pageant">Pageant</a>
-        <a class="site-nav__link" href="#merchandise" data-route="merchandise">Merchandise</a>
-        <a class="site-nav__link" href="#leaderboard" data-route="leaderboard">Leaderboard</a>
-        <a class="site-nav__link" href="#tribute" data-route="tribute">Tribute &amp; Sponsors</a>
-      </nav>
-
-      <div class="site-header__actions">
-        <a class="btn btn--secondary btn--md site-header__login" href="#login" data-route="login">
-          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-            <polyline points="10 17 15 12 10 7" />
-            <line x1="15" x2="3" y1="12" y2="12" />
-          </svg>
-          <span>Log in</span>
-        </a>
-        <a class="btn btn--primary btn--md site-header__register" href="#register" data-route="register">
-          <span>Register</span>
-          <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14" />
-            <path d="m12 5 7 7-7 7" />
-          </svg>
-        </a>
-        <button
-          class="menu-toggle"
-          id="menu-toggle"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-controls="mobile-drawer"
-          aria-expanded="false"
-        >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-    </div>
-    <div class="site-header__progress" id="scroll-progress" aria-hidden="true"></div>
-  </header>
-
-  <!-- Accessible Mobile Drawer -->
-  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
-  <aside
-    class="mobile-drawer"
-    id="mobile-drawer"
-    role="dialog"
-    aria-modal="true"
-    aria-label="Mobile navigation"
-    aria-hidden="true"
-  >
-    <div>
-      <div class="mobile-drawer__head">
-        <a class="brand-lockup" href="#hero" data-scroll-top data-close-drawer>
-          <img
-            class="brand-lockup__logo"
-            src="assets/img/abecon-round-logo.png"
-            alt=""
-            width="40"
-            height="40"
-            aria-hidden="true"
-          />
-          <span class="brand-lockup__name">ABECON 2027</span>
-        </a>
-        <button class="drawer-close" id="drawer-close" type="button" aria-label="Close navigation menu">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </button>
-      </div>
-
-      <nav class="mobile-drawer__nav" aria-label="Mobile navigation links">
-        <a class="mobile-drawer__link is-active" href="#hero" data-scroll-top data-close-drawer aria-current="page">Home</a>
-        <a class="mobile-drawer__link" href="#edutour" data-route="edutour" data-close-drawer>EduTour</a>
-        <a class="mobile-drawer__link" href="#pageant" data-route="pageant" data-close-drawer>Pageant</a>
-        <a class="mobile-drawer__link" href="#merchandise" data-route="merchandise" data-close-drawer>Merchandise</a>
-        <a class="mobile-drawer__link" href="#leaderboard" data-route="leaderboard" data-close-drawer>Leaderboard</a>
-        <a class="mobile-drawer__link" href="#tribute" data-route="tribute" data-close-drawer>Tribute &amp; Sponsors</a>
-      </nav>
-    </div>
-
-    <div class="mobile-drawer__ctas">
-      <a class="btn btn--primary btn--lg" href="#register" data-route="register" data-close-drawer>
-        <span>Register as a Delegate</span>
-        <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M5 12h14" />
-          <path d="m12 5 7 7-7 7" />
-        </svg>
-      </a>
-      <a class="btn btn--secondary btn--lg" href="#login" data-route="login" data-close-drawer>
-        <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
-          <polyline points="10 17 15 12 10 7" />
-          <line x1="15" x2="3" y1="12" y2="12" />
-        </svg>
-        <span>Log in</span>
-      </a>
-    </div>
-  </aside>
+  <!-- 1. SHARED STICKY HEADER & MOBILE DRAWER COMPONENT -->
+  <abecon-header active="home"></abecon-header>
 
   <main id="main-content">
     <!-- 2. HERO SECTION — 100VH 5-LAYER PARALLAX STAGE -->
@@ -186,7 +72,7 @@
         />
 
         <div class="hero__ctas" data-hero-enter="4">
-          <a class="btn btn--primary btn--lg" href="#register" data-route="register">
+          <a class="btn btn--primary btn--lg" href="register.html">
             <span>Register as a Delegate</span>
             <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M5 12h14" />
@@ -757,7 +643,7 @@
         <h2 class="site-footer__invite-title">Claim Your Place at ABECON 2027</h2>
 
         <div class="site-footer__invite-actions">
-          <a class="btn btn--ivory btn--lg" href="#register" data-route="register">
+          <a class="btn btn--ivory btn--lg" href="register.html">
             <span>Register as a Delegate</span>
           </a>
         </div>

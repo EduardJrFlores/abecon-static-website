@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en" data-motion="full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ABE Student Registration — ABECON 2027 · 30th PSABE-PPG Convention</title>
+  <meta
+    name="description"
+    content="Free ABE-exclusive student delegate registration for the 30th PSABE-PPG Mindanao-Wide Convention (ABECON 2027) at the University of Southern Mindanao."
+  />
+  <meta name="theme-color" content="#0A2E16" />
+  <link rel="icon" type="image/png" href="assets/img/abecon-round-logo.png" />
+
+  <!-- Google Fonts: Bricolage Grotesque + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Shared ABECON 2027 Design System + Register Page Styles -->
+  <link rel="stylesheet" href="css/tokens.css?v=18" />
+  <link rel="stylesheet" href="css/components.css?v=19" />
+  <link rel="stylesheet" href="css/register.css?v=12" />
+  <script src="js/components/site-header.js?v=1"></script>
+</head>
+<body class="register-page">
+  <a class="skip-link" href="#main-content">Skip to registration form</a>
+
+  <!-- 1. SHARED STICKY HEADER & MOBILE DRAWER COMPONENT -->
+  <abecon-header active="register"></abecon-header>
+
+  <!-- MAIN REGISTRATION STAGE -->
+  <main class="reg-main" id="main-content">
+    <!-- Feathered Mindanao Horizon Backdrop (calm & grounded, zero pointer drift) -->
+    <div class="reg-backdrop" aria-hidden="true">
+      <div class="reg-backdrop__horizon">
+        <img class="reg-backdrop__layer reg-backdrop__layer--mountain" src="assets/img/hero-layer-mountain.png" alt="" />
+        <img class="reg-backdrop__layer reg-backdrop__layer--hill-back" src="assets/img/hero-layer-hill-back.png" alt="" />
+        <img class="reg-backdrop__layer reg-backdrop__layer--hill-front" src="assets/img/hero-layer-hill-front.png" alt="" />
+      </div>
+    </div>
+
+    <div class="container reg-container">
+      <div class="reg-layout" id="reg-layout">
+        <!-- LEFT COLUMN: DEEP FOREST GREEN CONVENTION STAGE & TANGIBLE EVENT ID BADGE -->
+        <aside class="reg-brand-panel on-dark" aria-label="Convention identity and live event ID preview">
+          <img class="reg-brand-panel__texture" src="assets/img/bg-agriculture.png" alt="" aria-hidden="true" />
+          <img class="reg-brand-panel__botanical" src="assets/img/rice.png" alt="" aria-hidden="true" />
+          <div class="reg-brand-panel__glow" aria-hidden="true"></div>
+
+          <!-- Brand Header -->
+          <div class="reg-brand-panel__head">
+            <img
+              class="reg-brand-panel__seal"
+              src="assets/img/abecon-round-logo.png"
+              alt="ABECON 2027 Official Seal"
+              width="52"
+              height="52"
+            />
+            <div class="reg-brand-panel__meta">
+              <p class="reg-brand-panel__date">30th PSABE-PPG &middot; Jan 27&ndash;31, 2027</p>
+              <p class="reg-brand-panel__venue">University of Southern Mindanao</p>
+            </div>
+          </div>
+
+          <!-- Tangible Printed Lanyard Event ID Preview -->
+          <div class="reg-pass-stage">
+            <div class="delegate-pass" id="delegate-pass" data-tilt-card>
+              <span class="card-glare" aria-hidden="true"></span>
+              <div class="delegate-pass__lanyard-slot" aria-hidden="true"></div>
+              <div class="pillar-ribbon delegate-pass__ribbon" aria-hidden="true">
+                <span class="pillar-ribbon__seg--green"></span>
+                <span class="pillar-ribbon__seg--gold"></span>
+                <span class="pillar-ribbon__seg--blue"></span>
+                <span class="pillar-ribbon__seg--crimson"></span>
+              </div>
+
+              <div class="delegate-pass__body">
+                <div class="delegate-pass__top">
+                  <span class="delegate-pass__label" id="pass-status-label">Official Event ID &middot; 2027</span>
+                  <span class="delegate-pass__token-pill" id="pass-token-pill">
+                    <img
+                      class="token-coin token-coin--sm"
+                      src="assets/img/abecon-token.png"
+                      alt=""
+                      width="16"
+                      height="16"
+                      aria-hidden="true"
+                    />
+                    <span data-starter-tokens-short>+100 Tokens</span>
+                  </span>
+                </div>
+
+                <!-- Uniform Cropped ID Photo + Printed Nickname & Full Name -->
+                <div class="delegate-pass__profile">
+                  <div class="delegate-pass__avatar" id="pass-avatar">
+                    <svg class="delegate-pass__avatar-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M20 21a8 8 0 0 0-16 0" />
+                      <circle cx="12" cy="8" r="4" />
+                    </svg>
+                    <img class="delegate-pass__avatar-img" id="pass-avatar-img" src="" alt="" hidden />
+                  </div>
+                  <div class="delegate-pass__identity">
+                    <p class="delegate-pass__nickname is-placeholder" id="pass-nickname">NICKNAME</p>
+                    <p class="delegate-pass__fullname" id="pass-fullname">Your Full Name</p>
+                    <p class="delegate-pass__sub" id="pass-sub">University of Southern Mindanao &middot; BSABE 3rd Year</p>
+                  </div>
+                </div>
+
+                <div class="delegate-pass__bottom">
+                  <div class="delegate-pass__code-group">
+                    <span class="delegate-pass__code-label" id="pass-student-no">BSABE Student Delegate</span>
+                    <span class="delegate-pass__code" id="pass-id">#ABE-2027-0418</span>
+                  </div>
+                  <div class="delegate-pass__qr" id="pass-qr" aria-hidden="true" title="Provisional Check-in QR Preview"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Concise 3-Line Onboarding Summary -->
+          <ul class="reg-perks" aria-label="Delegate registration highlights">
+            <li class="reg-perks__item">
+              <span class="reg-perks__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>Free for BSABE students across 16 Mindanao SUCs</span>
+            </li>
+            <li class="reg-perks__item">
+              <span class="reg-perks__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span>Confirmation email &amp; PSABE Primer after admin review</span>
+            </li>
+            <li class="reg-perks__item">
+              <span class="reg-perks__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              <span><strong data-starter-tokens-count>100</strong> free starter tokens credited upon approval</span>
+            </li>
+          </ul>
+        </aside>
+
+        <!-- RIGHT COLUMN: CLEAN 3-STEP ABE STUDENT REGISTRATION CARD -->
+        <section class="reg-form-card" aria-labelledby="reg-heading">
+          <div class="pillar-ribbon reg-form-card__ribbon" aria-hidden="true">
+            <span class="pillar-ribbon__seg--green"></span>
+            <span class="pillar-ribbon__seg--gold"></span>
+            <span class="pillar-ribbon__seg--blue"></span>
+            <span class="pillar-ribbon__seg--crimson"></span>
+          </div>
+
+          <div class="reg-form-card__inner">
+            <!-- Form Card Header (No generic eyebrow clutter — heading carries its own weight) -->
+            <header class="reg-card-head" id="reg-card-head">
+              <h1 class="reg-card-head__title" id="reg-heading">Register as an ABE Delegate</h1>
+              <p class="reg-card-head__sub">
+                Exclusively for enrolled Mindanao BSABE students. Already registered?
+                <a class="reg-inline-link" href="#login" data-route="login">
+                  Log in
+                </a>
+              </p>
+            </header>
+
+            <!-- 3-Step Interactive Progress Stepper -->
+            <nav class="reg-stepper" id="reg-stepper" aria-label="Registration steps">
+              <div class="reg-stepper__track" aria-hidden="true">
+                <div class="reg-stepper__fill" id="stepper-fill"></div>
+              </div>
+              <ol class="reg-stepper__list">
+                <li class="reg-stepper__item is-active" data-step-indicator="1">
+                  <button class="reg-stepper__btn" type="button" data-step-jump="1" aria-current="step">
+                    <span class="reg-stepper__dot">
+                      <span class="reg-stepper__num">1</span>
+                      <svg class="reg-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span class="reg-stepper__label">ABE Verification</span>
+                  </button>
+                </li>
+                <li class="reg-stepper__item" data-step-indicator="2">
+                  <button class="reg-stepper__btn" type="button" data-step-jump="2" disabled>
+                    <span class="reg-stepper__dot">
+                      <span class="reg-stepper__num">2</span>
+                      <svg class="reg-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span class="reg-stepper__label">Event ID &amp; Photo</span>
+                  </button>
+                </li>
+                <li class="reg-stepper__item" data-step-indicator="3">
+                  <button class="reg-stepper__btn" type="button" data-step-jump="3" disabled>
+                    <span class="reg-stepper__dot">
+                      <span class="reg-stepper__num">3</span>
+                      <svg class="reg-stepper__check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span class="reg-stepper__label">Account Setup</span>
+                  </button>
+                </li>
+              </ol>
+            </nav>
+
+            <!-- Accessible Error Summary Banner -->
+            <div class="reg-error-summary" id="reg-error-summary" role="alert" tabindex="-1" hidden>
+              <svg class="reg-error-summary__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="12" /><line x1="12" y1="16" x2="12.01" y2="16" />
+              </svg>
+              <div>
+                <p class="reg-error-summary__title">Please check the highlighted fields below:</p>
+                <ul class="reg-error-summary__list" id="reg-error-list"></ul>
+              </div>
+            </div>
+
+            <!-- MULTI-STEP FORM -->
+            <form class="reg-form" id="reg-form" novalidate>
+              <!-- STEP 1: ABE-EXCLUSIVE STUDENT VERIFICATION -->
+              <fieldset class="reg-step is-active" data-step-panel="1">
+                <legend class="sr-only">Step 1: ABE Student Verification</legend>
+
+                <div class="field-row field-row--2">
+                  <div class="field-group">
+                    <label class="field-label" for="reg-first-name">First Name</label>
+                    <input
+                      class="field-input"
+                      id="reg-first-name"
+                      name="firstName"
+                      type="text"
+                      autocomplete="given-name"
+                      placeholder="e.g., Maria Clara"
+                      required
+                    />
+                    <p class="field-error" id="err-first-name" hidden></p>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="reg-last-name">Last Name</label>
+                    <input
+                      class="field-input"
+                      id="reg-last-name"
+                      name="lastName"
+                      type="text"
+                      autocomplete="family-name"
+                      placeholder="e.g., Santos"
+                      required
+                    />
+                    <p class="field-error" id="err-last-name" hidden></p>
+                  </div>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="reg-suc">Participating Mindanao SUC</label>
+                  <div class="field-select-wrap">
+                    <select class="field-input field-select" id="reg-suc" name="suc" required>
+                      <option value="">Select your State University or College (16 SUCs)</option>
+                    </select>
+                    <svg class="field-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </div>
+                  <p class="field-error" id="err-suc" hidden></p>
+                </div>
+
+                <div class="field-row field-row--2">
+                  <div class="field-group">
+                    <label class="field-label" for="reg-student-id">Student ID Number</label>
+                    <input
+                      class="field-input field-input--mono"
+                      id="reg-student-id"
+                      name="studentId"
+                      type="text"
+                      placeholder="e.g., 2023-04182"
+                      required
+                    />
+                    <p class="field-error" id="err-student-id" hidden></p>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="reg-year-level">BSABE Year Level</label>
+                    <div class="field-select-wrap">
+                      <select class="field-input field-select" id="reg-year-level" name="yearLevel" required>
+                        <option value="1st Year">1st Year</option>
+                        <option value="2nd Year">2nd Year</option>
+                        <option value="3rd Year" selected>3rd Year</option>
+                        <option value="4th Year">4th Year</option>
+                        <option value="5th Year">5th Year</option>
+                      </select>
+                      <svg class="field-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="6 9 12 15 18 9" />
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field-row field-row--2">
+                  <div class="field-group">
+                    <label class="field-label" for="reg-email">Student Email Address</label>
+                    <div class="field-input-wrap">
+                      <input
+                        class="field-input field-input--has-icon"
+                        id="reg-email"
+                        name="email"
+                        type="email"
+                        autocomplete="email"
+                        inputmode="email"
+                        placeholder="name@usm.edu.ph"
+                        required
+                      />
+                      <span class="field-valid-badge" id="email-valid-badge" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      </span>
+                    </div>
+                    <p class="field-error" id="err-email" hidden></p>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="reg-mobile">Mobile Number</label>
+                    <input
+                      class="field-input"
+                      id="reg-mobile"
+                      name="mobile"
+                      type="tel"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      placeholder="+63 917 482 1904"
+                      required
+                    />
+                    <p class="field-error" id="err-mobile" hidden></p>
+                  </div>
+                </div>
+
+                <div class="reg-actions reg-actions--single">
+                  <button class="btn btn--primary btn--lg reg-btn-full" type="button" data-next-step="2">
+                    <span>Continue to Event ID &amp; Photo</span>
+                    <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- STEP 2: EVENT ID DATA CAPTURE (NICKNAME + BUILT-IN PHOTO CROP & COMPRESSION) -->
+              <fieldset class="reg-step" data-step-panel="2" hidden>
+                <legend class="sr-only">Step 2: Event ID Nickname and Portrait Photo</legend>
+
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <label class="field-label" for="reg-nickname">Printed Event ID Nickname</label>
+                    <span class="field-counter" id="nickname-counter">0 / 18</span>
+                  </div>
+                  <input
+                    class="field-input"
+                    id="reg-nickname"
+                    name="nickname"
+                    type="text"
+                    maxlength="18"
+                    placeholder="e.g., CLARA"
+                    required
+                  />
+                  <p class="field-hint">Printed prominently on your ABECON 2027 lanyard badge.</p>
+                  <p class="field-error" id="err-nickname" hidden></p>
+                </div>
+
+                <!-- Built-in ID Photo Uploader with Client-Side 1:1 Cropping & JPEG Compression -->
+                <div class="field-group">
+                  <div class="field-label-row">
+                    <span class="field-label" id="photo-label">Event ID Portrait Photo</span>
+                    <span class="field-label__meta">400&times;400px &middot; Auto-compressed</span>
+                  </div>
+
+                  <input
+                    class="sr-only"
+                    id="reg-photo-input"
+                    name="idPhotoFile"
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp"
+                  />
+                  <input type="hidden" id="reg-photo-data" name="idPhotoCropped" value="" />
+
+                  <!-- State A: Dropzone -->
+                  <div class="photo-dropzone" id="photo-dropzone" role="button" tabindex="0" aria-labelledby="photo-label">
+                    <span class="photo-dropzone__icon" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" />
+                        <circle cx="12" cy="13" r="3" />
+                      </svg>
+                    </span>
+                    <div class="photo-dropzone__copy">
+                      <p class="photo-dropzone__title">Upload or drop your ID portrait</p>
+                      <p class="photo-dropzone__sub">JPG, PNG, or WebP &middot; Clear front-facing headshot</p>
+                    </div>
+                    <span class="photo-dropzone__cta">Choose Photo</span>
+                  </div>
+
+                  <!-- State B: Interactive Client-Side Crop & Zoom Stage -->
+                  <div class="photo-cropper" id="photo-cropper" hidden>
+                    <div class="photo-cropper__stage">
+                      <canvas
+                        class="photo-cropper__canvas"
+                        id="cropper-canvas"
+                        width="240"
+                        height="240"
+                        aria-label="Drag to reposition your ID photo inside the frame"
+                      ></canvas>
+                      <div class="photo-cropper__guide" aria-hidden="true"></div>
+                    </div>
+
+                    <div class="photo-cropper__controls">
+                      <p class="photo-cropper__tip">Drag to center your face, then adjust zoom:</p>
+                      <div class="photo-cropper__zoom">
+                        <label class="sr-only" for="cropper-zoom">Photo zoom</label>
+                        <span class="photo-cropper__zoom-icon" aria-hidden="true">&minus;</span>
+                        <input
+                          class="photo-cropper__slider"
+                          id="cropper-zoom"
+                          type="range"
+                          min="1"
+                          max="2.6"
+                          step="0.02"
+                          value="1.15"
+                        />
+                        <span class="photo-cropper__zoom-icon" aria-hidden="true">+</span>
+                      </div>
+                      <div class="photo-cropper__btns">
+                        <button class="btn btn--primary btn--md" type="button" id="cropper-apply">
+                          <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          <span>Apply Cropped ID</span>
+                        </button>
+                        <button class="btn btn--secondary btn--md" type="button" id="cropper-replace">
+                          <span>Change File</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- State C: Compressed & Verified ID Photo Result -->
+                  <div class="photo-ready" id="photo-ready" hidden>
+                    <img class="photo-ready__thumb" id="photo-ready-thumb" src="" alt="Cropped uniform event ID portrait" width="60" height="60" />
+                    <div class="photo-ready__meta">
+                      <p class="photo-ready__status">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                        <span>Uniform ID photo ready</span>
+                      </p>
+                      <p class="photo-ready__stats" id="photo-ready-stats">400&times;400px JPEG &middot; Compressed for badge print</p>
+                    </div>
+                    <div class="photo-ready__actions">
+                      <button class="photo-ready__link" type="button" id="photo-recrop">Re-crop</button>
+                      <button class="photo-ready__link" type="button" id="photo-change">Replace</button>
+                    </div>
+                  </div>
+
+                  <p class="field-error" id="err-photo" hidden></p>
+                </div>
+
+                <div class="field-group">
+                  <span class="field-label" id="shirt-label">Official Convention Shirt Size</span>
+                  <div class="size-pills" role="radiogroup" aria-labelledby="shirt-label">
+                    <label class="size-pill"><input type="radio" name="shirtSize" value="XS" /><span>XS</span></label>
+                    <label class="size-pill"><input type="radio" name="shirtSize" value="S" /><span>S</span></label>
+                    <label class="size-pill"><input type="radio" name="shirtSize" value="M" checked /><span>M</span></label>
+                    <label class="size-pill"><input type="radio" name="shirtSize" value="L" /><span>L</span></label>
+                    <label class="size-pill"><input type="radio" name="shirtSize" value="XL" /><span>XL</span></label>
+                    <label class="size-pill"><input type="radio" name="shirtSize" value="2XL" /><span>2XL</span></label>
+                    <label class="size-pill"><input type="radio" name="shirtSize" value="3XL" /><span>3XL</span></label>
+                  </div>
+                </div>
+
+                <div class="reg-actions">
+                  <button class="btn btn--secondary btn--lg" type="button" data-prev-step="1">
+                    <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 12H5" /><path d="m12 19-7-7 7-7" />
+                    </svg>
+                    <span>Back</span>
+                  </button>
+                  <button class="btn btn--primary btn--lg reg-btn-grow" type="button" data-next-step="3">
+                    <span>Continue to Account Setup</span>
+                    <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14" /><path d="m12 5 7 7-7 7" />
+                    </svg>
+                  </button>
+                </div>
+              </fieldset>
+
+              <!-- STEP 3: ACCOUNT SETUP -->
+              <fieldset class="reg-step" data-step-panel="3" hidden>
+                <legend class="sr-only">Step 3: Account Security and Verification Consent</legend>
+
+                <div class="field-group">
+                  <label class="field-label" for="reg-password">Create Portal Password</label>
+                  <div class="field-input-wrap">
+                    <input
+                      class="field-input field-input--has-icon"
+                      id="reg-password"
+                      name="password"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="At least 8 characters"
+                      required
+                    />
+                    <button
+                      class="field-toggle-btn"
+                      type="button"
+                      data-toggle-password="reg-password"
+                      aria-label="Show password"
+                      aria-pressed="false"
+                    >
+                      <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" />
+                      </svg>
+                    </button>
+                  </div>
+                  <div class="pw-strength" id="pw-strength" aria-live="polite">
+                    <div class="pw-strength__bars" aria-hidden="true">
+                      <span class="pw-strength__bar"></span>
+                      <span class="pw-strength__bar"></span>
+                      <span class="pw-strength__bar"></span>
+                      <span class="pw-strength__bar"></span>
+                    </div>
+                    <span class="pw-strength__text" id="pw-strength-text">Use 8+ characters with a letter and number</span>
+                  </div>
+                  <p class="field-error" id="err-password" hidden></p>
+                </div>
+
+                <div class="field-group">
+                  <label class="field-label" for="reg-confirm-password">Confirm Password</label>
+                  <div class="field-input-wrap">
+                    <input
+                      class="field-input field-input--has-icon"
+                      id="reg-confirm-password"
+                      name="confirmPassword"
+                      type="password"
+                      autocomplete="new-password"
+                      placeholder="Re-enter your password"
+                      required
+                    />
+                    <span class="field-valid-badge" id="confirm-valid-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                  </div>
+                  <p class="field-error" id="err-confirm-password" hidden></p>
+                </div>
+
+                <div class="field-group">
+                  <label class="consent-check">
+                    <input type="checkbox" id="reg-consent" name="consent" required />
+                    <span class="consent-check__box" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
+                    </span>
+                    <span class="consent-check__text">
+                      I verify that I am a bona fide <strong>BSABE student</strong> at my selected Mindanao SUC and consent to the use of my registration details and ID photo for <strong>ABECON 2027</strong> admin review and badge printing.
+                    </span>
+                  </label>
+                  <p class="field-error" id="err-consent" hidden></p>
+                </div>
+
+                <div class="reg-actions">
+                  <button class="btn btn--secondary btn--lg" type="button" data-prev-step="2">
+                    <svg class="btn__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M19 12H5" /><path d="m12 19-7-7 7-7" />
+                    </svg>
+                    <span>Back</span>
+                  </button>
+                  <button class="btn btn--primary btn--lg reg-btn-grow" type="submit">
+                    <span>Submit Registration</span>
+                    <svg class="btn__icon btn__icon--right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="20 6 9 17 4 12" />
+                    </svg>
+                  </button>
+                </div>
+              </fieldset>
+            </form>
+
+            <!-- POST-REGISTRATION VIEW (IN-PLACE INSIDE RIGHT COLUMN CARD) -->
+            <div
+              class="reg-review-panel"
+              id="reg-review-panel"
+              aria-labelledby="review-heading"
+              tabindex="-1"
+              hidden
+            >
+              <div class="review-halo" aria-hidden="true">
+                <div class="review-halo__core">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+              </div>
+
+              <h1 class="review-title" id="review-heading">Your Registration Is Under Review</h1>
+
+              <p class="review-lead">
+                An admin will verify your BSABE student details first, then send your confirmation email and
+                <strong>PSABE Primer</strong> to <strong class="review-email" id="review-email">name@email.com</strong>.
+              </p>
+
+              <!-- Big Warm Gold Starter Tokens Showcase Card -->
+              <div class="review-tokens-card">
+                <div class="review-tokens-card__hero">
+                  <img
+                    class="review-tokens-card__coin"
+                    src="assets/img/abecon-token.png"
+                    alt="ABECON 2027 Official Token"
+                    width="68"
+                    height="68"
+                  />
+                  <div class="review-tokens-card__stat">
+                    <span class="review-tokens-card__number" data-starter-tokens-count>100</span>
+                    <span class="review-tokens-card__label">free starter tokens</span>
+                  </div>
+                </div>
+                <p class="review-tokens-card__desc">
+                  Credited automatically to your delegate wallet once your student account is approved by an admin.
+                </p>
+              </div>
+
+              <!-- Primary CTA + Interactive Change Email Link -->
+              <div class="review-actions">
+                <a class="btn btn--primary btn--lg review-home-btn" href="index.html">
+                  <span>Go to Home Page</span>
+                </a>
+                <button class="review-change-email" id="review-change-email" type="button">
+                  Wrong email? Change it
+                </button>
+              </div>
+
+              <p class="review-notice">
+                <strong>Can&rsquo;t find it once approved?</strong> Check your spam or promotions folder for your confirmation email and PSABE Primer link.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- MINIMAL DEEP FOREST FOOTER BAR (MATCHING HOMEPAGE) -->
+  <footer class="reg-footer on-dark">
+    <div class="container reg-footer__inner">
+      <div class="reg-footer__brand">
+        <strong>ABECON 2027</strong>
+        <span>Hosted by USM</span>
+      </div>
+      <nav class="reg-footer__nav" aria-label="Footer navigation">
+        <a class="site-footer__link" href="index.html">Home</a>
+        <a class="site-footer__link" href="index.html#explore" data-route="edutour">EduTour</a>
+        <a class="site-footer__link" href="index.html#highlights" data-route="pageant">Pageant</a>
+        <a class="site-footer__link" href="index.html#merchandise" data-route="merchandise">Merchandise</a>
+        <a class="site-footer__link" href="index.html#explore" data-route="leaderboard">Leaderboard</a>
+        <a class="site-footer__link" href="#login" data-route="login">Log in</a>
+      </nav>
+      <p class="reg-footer__copy">&copy; 2027 PSABE-PPG</p>
+    </div>
+    <div class="pillar-ribbon" aria-hidden="true">
+      <span class="pillar-ribbon__seg--green"></span>
+      <span class="pillar-ribbon__seg--gold"></span>
+      <span class="pillar-ribbon__seg--blue"></span>
+      <span class="pillar-ribbon__seg--crimson"></span>
+    </div>
+  </footer>
+
+  <!-- Branded Motion Prompt (shared with Homepage) -->
+  <div class="motion-prompt on-dark" id="motion-prompt" role="region" aria-label="Animation preference" hidden>
+    <div class="motion-prompt__copy">
+      <span class="motion-prompt__dot" aria-hidden="true"></span>
+      <span><strong>Reduced motion is active</strong> on your device. Turn on ABECON 2027 animations?</span>
+    </div>
+    <div class="motion-prompt__actions">
+      <button class="motion-prompt__btn motion-prompt__btn--enable" id="motion-prompt-enable" type="button">
+        Turn On Animations
+      </button>
+      <button class="motion-prompt__btn motion-prompt__btn--keep" id="motion-prompt-keep" type="button">
+        Keep Reduced
+      </button>
+    </div>
+  </div>
+
+  <!-- Shared Subtle Preview Notice Pill -->
+  <div class="preview-toast" id="preview-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Shared & Register Page Scripts -->
+  <script src="js/config.js?v=2" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/motion.js?v=9" defer></script>
+  <script src="js/register.js?v=6" defer></script>
+</body>
+</html>
