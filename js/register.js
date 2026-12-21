@@ -79,6 +79,9 @@
   const shirtInputs = Array.from(form.querySelectorAll('input[name="shirtSize"]'));
 
   // Step 3 inputs (Account Setup)
+  const step3SummaryName = document.getElementById('step3-summary-name');
+  const step3SummaryMeta = document.getElementById('step3-summary-meta');
+  const step3EditBtn = document.getElementById('step3-edit-details');
   const passwordInput = document.getElementById('reg-password');
   const confirmInput = document.getElementById('reg-confirm-password');
   const confirmValidBadge = document.getElementById('confirm-valid-badge');
@@ -192,6 +195,18 @@
     }
     if (passId) {
       passId.textContent = code;
+    }
+
+    if (step3SummaryName) {
+      const nickTag = nick ? ` ("${nick.toUpperCase()}")` : '';
+      const idTag = studId ? ` · ID ${studId}` : '';
+      step3SummaryName.textContent = `${fullName || 'Delegate Name'}${nickTag}${idTag}`;
+    }
+    if (step3SummaryMeta) {
+      const em = emailInput ? emailInput.value.trim() : '';
+      step3SummaryMeta.textContent = em
+        ? `${suc} · BSABE ${year} · ${em}`
+        : `${suc} · BSABE ${year}`;
     }
 
     renderQrSvg(`${code}|${nick || fullName}|${suc}|${studId}`);
@@ -781,6 +796,11 @@
       reviewPanel.focus({ preventScroll: true });
     }
   });
+
+  // Step 3 Quick Review "Edit" -> Return to Step 1
+  if (step3EditBtn) {
+    step3EditBtn.addEventListener('click', () => goToStep(1));
+  }
 
   // "Wrong email? Change it" -> Return in-place to Step 1 preserving all inputs & cropped photo
   if (changeEmailBtn) {

@@ -22,7 +22,7 @@
   <!-- Shared ABECON 2027 Design System + Register Page Styles -->
   <link rel="stylesheet" href="css/tokens.css?v=18" />
   <link rel="stylesheet" href="css/components.css?v=19" />
-  <link rel="stylesheet" href="css/register.css?v=12" />
+  <link rel="stylesheet" href="css/register.css?v=18" />
   <script src="js/components/site-header.js?v=1"></script>
 </head>
 <body class="register-page">
@@ -226,8 +226,7 @@
             <!-- MULTI-STEP FORM -->
             <form class="reg-form" id="reg-form" novalidate>
               <!-- STEP 1: ABE-EXCLUSIVE STUDENT VERIFICATION -->
-              <fieldset class="reg-step is-active" data-step-panel="1">
-                <legend class="sr-only">Step 1: ABE Student Verification</legend>
+              <div class="reg-step is-active" data-step-panel="1" role="group" aria-label="Step 1: ABE Student Verification">
 
                 <div class="field-row field-row--2">
                   <div class="field-group">
@@ -350,11 +349,10 @@
                     </svg>
                   </button>
                 </div>
-              </fieldset>
+              </div>
 
               <!-- STEP 2: EVENT ID DATA CAPTURE (NICKNAME + BUILT-IN PHOTO CROP & COMPRESSION) -->
-              <fieldset class="reg-step" data-step-panel="2" hidden>
-                <legend class="sr-only">Step 2: Event ID Nickname and Portrait Photo</legend>
+              <div class="reg-step" data-step-panel="2" role="group" aria-label="Step 2: Event ID Nickname and Portrait Photo" hidden>
 
                 <div class="field-group">
                   <div class="field-label-row">
@@ -370,7 +368,6 @@
                     placeholder="e.g., CLARA"
                     required
                   />
-                  <p class="field-hint">Printed prominently on your ABECON 2027 lanyard badge.</p>
                   <p class="field-error" id="err-nickname" hidden></p>
                 </div>
 
@@ -450,7 +447,7 @@
 
                   <!-- State C: Compressed & Verified ID Photo Result -->
                   <div class="photo-ready" id="photo-ready" hidden>
-                    <img class="photo-ready__thumb" id="photo-ready-thumb" src="" alt="Cropped uniform event ID portrait" width="60" height="60" />
+                    <img class="photo-ready__thumb" id="photo-ready-thumb" src="" alt="Cropped uniform event ID portrait" width="72" height="72" />
                     <div class="photo-ready__meta">
                       <p class="photo-ready__status">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -466,20 +463,14 @@
                     </div>
                   </div>
 
-                  <p class="field-error" id="err-photo" hidden></p>
-                </div>
+                  <p class="photo-guideline">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
+                    </svg>
+                    <span>Clear front-facing portrait with plain background &mdash; this 1:1 crop prints directly on your physical ABECON 2027 lanyard ID.</span>
+                  </p>
 
-                <div class="field-group">
-                  <span class="field-label" id="shirt-label">Official Convention Shirt Size</span>
-                  <div class="size-pills" role="radiogroup" aria-labelledby="shirt-label">
-                    <label class="size-pill"><input type="radio" name="shirtSize" value="XS" /><span>XS</span></label>
-                    <label class="size-pill"><input type="radio" name="shirtSize" value="S" /><span>S</span></label>
-                    <label class="size-pill"><input type="radio" name="shirtSize" value="M" checked /><span>M</span></label>
-                    <label class="size-pill"><input type="radio" name="shirtSize" value="L" /><span>L</span></label>
-                    <label class="size-pill"><input type="radio" name="shirtSize" value="XL" /><span>XL</span></label>
-                    <label class="size-pill"><input type="radio" name="shirtSize" value="2XL" /><span>2XL</span></label>
-                    <label class="size-pill"><input type="radio" name="shirtSize" value="3XL" /><span>3XL</span></label>
-                  </div>
+                  <p class="field-error" id="err-photo" hidden></p>
                 </div>
 
                 <div class="reg-actions">
@@ -496,11 +487,19 @@
                     </svg>
                   </button>
                 </div>
-              </fieldset>
+              </div>
 
               <!-- STEP 3: ACCOUNT SETUP -->
-              <fieldset class="reg-step" data-step-panel="3" hidden>
-                <legend class="sr-only">Step 3: Account Security and Verification Consent</legend>
+              <div class="reg-step" data-step-panel="3" role="group" aria-label="Step 3: Account Security and Verification Consent" hidden>
+                <!-- Quick Review Summary Strip -->
+                <div class="reg-summary-strip" aria-label="Delegate details summary">
+                  <div class="reg-summary-strip__body">
+                    <p class="reg-summary-strip__eyebrow">Quick Review</p>
+                    <p class="reg-summary-strip__primary" id="step3-summary-name">Delegate Name</p>
+                    <p class="reg-summary-strip__meta" id="step3-summary-meta">University of Southern Mindanao &middot; BSABE 3rd Year</p>
+                  </div>
+                  <button class="reg-summary-strip__edit" type="button" id="step3-edit-details">Edit</button>
+                </div>
 
                 <div class="field-group">
                   <label class="field-label" for="reg-password">Create Portal Password</label>
@@ -588,7 +587,7 @@
                     </svg>
                   </button>
                 </div>
-              </fieldset>
+              </div>
             </form>
 
             <!-- POST-REGISTRATION VIEW -->
@@ -703,6 +702,6 @@
   <script src="js/config.js?v=2" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/motion.js?v=9" defer></script>
-  <script src="js/register.js?v=6" defer></script>
+  <script src="js/register.js?v=7" defer></script>
 </body>
 </html>
