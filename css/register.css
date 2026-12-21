@@ -1097,8 +1097,8 @@ select.field-select::picker-icon {
 
 /* Golden Envelope Halo Emblem */
 .review-halo {
-  width: 68px;
-  height: 68px;
+  width: 88px;
+  height: 88px;
   border-radius: 50%;
   background: #FDF1D2;
   display: inline-flex;
@@ -1108,8 +1108,8 @@ select.field-select::picker-icon {
 }
 
 .review-halo__core {
-  width: 48px;
-  height: 48px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
   background: var(--color-brand-gold);
   color: var(--color-bg-dark-forest);
@@ -1118,7 +1118,7 @@ select.field-select::picker-icon {
   justify-content: center;
 }
 
-.review-halo__core svg { width: 22px; height: 22px; }
+.review-halo__core svg { width: 32px; height: 32px; }
 
 .review-title {
   margin: 0;
