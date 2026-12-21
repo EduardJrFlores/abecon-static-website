@@ -164,6 +164,12 @@ a {
   padding-inline: var(--gutter-desktop);
 }
 
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
+
 .sr-only {
   position: absolute;
   width: 1px;
