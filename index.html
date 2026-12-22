@@ -20,9 +20,9 @@
   />
 
   <!-- Modular ABECON 2027 Stylesheets -->
-  <link rel="stylesheet" href="css/tokens.css?v=18" />
-  <link rel="stylesheet" href="css/components.css?v=19" />
-  <link rel="stylesheet" href="css/homepage.css?v=18" />
+  <link rel="stylesheet" href="css/tokens.css?v=19" />
+  <link rel="stylesheet" href="css/components.css?v=20" />
+  <link rel="stylesheet" href="css/homepage.css?v=22" />
   <script src="js/components/site-header.js?v=1"></script>
 </head>
 <body>
@@ -688,8 +688,23 @@
           </svg>
         </button>
       </div>
-      <div class="lightbox__bar">
-        <p class="lightbox__title" id="lightbox-title"></p>
+      <div class="lightbox__dock" role="group" aria-label="Photo caption and navigation">
+        <button class="lightbox__nav-btn" id="lightbox-prev" type="button" aria-label="Previous photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 12H5" />
+            <path d="m12 19-7-7 7-7" />
+          </svg>
+        </button>
+        <div class="lightbox__caption">
+          <p class="lightbox__title" id="lightbox-title"></p>
+          <span class="lightbox__counter" id="lightbox-counter" aria-live="polite">01 / 05</span>
+        </div>
+        <button class="lightbox__nav-btn" id="lightbox-next" type="button" aria-label="Next photo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14" />
+            <path d="m12 5 7 7-7 7" />
+          </svg>
+        </button>
       </div>
     </div>
   </div>
@@ -715,7 +730,7 @@
 
   <!-- ABECON 2027 Scripts -->
   <script src="js/config.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/main.js?v=2" defer></script>
   <script src="js/motion.js?v=9" defer></script>
 </body>
 </html>
