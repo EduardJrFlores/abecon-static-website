@@ -47,6 +47,8 @@
   --color-brand-primary: var(--abe-green-600);
   --color-brand-primary-hover: var(--abe-green-700);
   --color-brand-primary-tint: var(--abe-green-50);
+  --color-btn-green: #005511;
+  --color-btn-green-hover: #003F0C;
   --color-brand-gold: var(--abe-gold-400);
   --color-brand-gold-hover: #E5A614;
   --color-brand-gold-text: var(--abe-gold-700);

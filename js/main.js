@@ -177,17 +177,54 @@
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const lightboxTitle = document.getElementById('lightbox-title');
+  const lightboxCounter = document.getElementById('lightbox-counter');
   const lightboxClose = document.getElementById('lightbox-close');
+  const lightboxPrev = document.getElementById('lightbox-prev');
+  const lightboxNext = document.getElementById('lightbox-next');
 
-  function openLightbox(src, title) {
-    if (!lightbox || !lightboxImg || !lightboxTitle) return;
-    lightboxImg.src = src;
-    lightboxImg.alt = title;
-    lightboxTitle.textContent = title;
+  const galleryPhotos = [];
+  let currentPhotoIndex = 0;
+  let lastLightboxTrigger = null;
+
+  function renderLightboxPhoto(index, animateSwitch) {
+    if (!galleryPhotos.length || !lightboxImg || !lightboxTitle) return;
+    const total = galleryPhotos.length;
+    currentPhotoIndex = ((index % total) + total) % total;
+    const item = galleryPhotos[currentPhotoIndex];
+
+    const applyPhoto = () => {
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt || item.caption;
+      lightboxTitle.textContent = item.caption;
+      if (lightboxCounter) {
+        lightboxCounter.textContent = `${pad2(currentPhotoIndex + 1)} / ${pad2(total)}`;
+      }
+      if (animateSwitch) {
+        requestAnimationFrame(() => lightboxImg.classList.remove('is-switching'));
+      }
+    };
+
+    if (animateSwitch) {
+      lightboxImg.classList.add('is-switching');
+      window.setTimeout(applyPhoto, 90);
+    } else {
+      applyPhoto();
+    }
+  }
+
+  function openLightboxAt(index, triggerEl) {
+    if (!lightbox || !galleryPhotos.length) return;
+    lastLightboxTrigger = triggerEl || document.activeElement;
+    renderLightboxPhoto(index, false);
     lightbox.classList.add('is-open');
     lightbox.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
     if (lightboxClose) lightboxClose.focus();
+  }
+
+  function stepLightbox(delta) {
+    if (!lightbox || !lightbox.classList.contains('is-open') || galleryPhotos.length < 2) return;
+    renderLightboxPhoto(currentPhotoIndex + delta, true);
   }
 
   function closeLightbox() {
@@ -195,9 +232,14 @@
     lightbox.classList.remove('is-open');
     lightbox.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    if (lastLightboxTrigger && typeof lastLightboxTrigger.focus === 'function') {
+      lastLightboxTrigger.focus();
+    }
   }
 
   if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+  if (lightboxPrev) lightboxPrev.addEventListener('click', () => stepLightbox(-1));
+  if (lightboxNext) lightboxNext.addEventListener('click', () => stepLightbox(1));
   if (lightbox) {
     lightbox.addEventListener('click', (e) => {
       if (e.target === lightbox) closeLightbox();
@@ -208,6 +250,18 @@
     if (e.key === 'Escape') {
       if (drawer && drawer.classList.contains('is-open')) closeDrawer();
       if (lightbox && lightbox.classList.contains('is-open')) closeLightbox();
+    }
+    if (lightbox && lightbox.classList.contains('is-open')) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepLightbox(-1);
+        return;
+      }
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepLightbox(1);
+        return;
+      }
     }
     if (e.key === 'Tab' && drawer && drawer.classList.contains('is-open')) {
       const focusables = getFocusable(drawer);
@@ -248,6 +302,13 @@
     const slotEl = document.querySelector(`[data-slot-id="${photo.slotId}"]`);
     if (!slotEl || !photo.src) return;
 
+    const photoIndex = galleryPhotos.length;
+    galleryPhotos.push({
+      src: photo.src,
+      caption: photo.caption || '',
+      alt: photo.alt || photo.caption || 'Past PSABE convention photo',
+    });
+
     const img = document.createElement('img');
     img.className = 'gallery-slot__photo';
     img.src = photo.src;
@@ -260,7 +321,7 @@
     const captionEl = slotEl.querySelector('.gallery-slot__caption');
     if (captionEl && photo.caption) captionEl.textContent = photo.caption;
 
-    slotEl.addEventListener('click', () => openLightbox(photo.src, photo.caption));
+    slotEl.addEventListener('click', () => openLightboxAt(photoIndex, slotEl));
   });
 
   /* -----------------------------------------------------------------------
