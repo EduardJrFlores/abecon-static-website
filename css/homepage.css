@@ -989,6 +989,23 @@
   justify-content: center;
 }
 
+.gallery__footer-cta .btn {
+  color: var(--color-btn-green);
+  border-color: rgba(0, 85, 17, 0.24);
+}
+
+.gallery__footer-cta .btn:hover {
+  background: var(--color-btn-green);
+  border-color: var(--color-btn-green);
+  color: var(--color-text-inverse);
+  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-2px);
+}
+
+.gallery__footer-cta .btn:hover .btn__icon {
+  transform: translate(2px, -2px);
+}
+
 .gallery-masonry {
   display: grid;
   grid-template-columns: 1.38fr 0.96fr 0.92fr;
